@@ -60,7 +60,10 @@ __all__ = [
     "MessageContentContentBlockArrayMessageInputContainerUploadBlockCacheControl",
     "MessageContentContentBlockArrayMessageInputDocumentBlock",
     "MessageContentContentBlockArrayMessageInputDocumentBlockCacheControl",
+    "CacheControl",
+    "Diagnostics",
     "Metadata",
+    "OutputConfig",
     "SystemSystemTextBlockArray",
     "SystemSystemTextBlockArrayCacheControl",
     "Thinking",
@@ -111,8 +114,29 @@ class MessageCreateParamsBase(TypedDict, total=False):
     [models](https://docs.sambanova.ai/docs/en/models/sambacloud-models)
     """
 
+    cache_control: Optional[CacheControl]
+    """Prompt-caching control. Accepted for Anthropic API compatibility."""
+
     container: Optional[str]
     """Existing code-execution container ID to reuse. **In v1**: silently dropped"""
+
+    context_management: Optional[object]
+    """Context-editing configuration.
+
+    **In v1**: silently dropped; context editing is not implemented.
+    """
+
+    diagnostics: Optional[Diagnostics]
+    """Request diagnostics. Accepted for Anthropic API compatibility."""
+
+    inference_geo: Optional[str]
+    """Inference region preference. Accepted for Anthropic API compatibility."""
+
+    mcp_servers: Optional[Iterable[object]]
+    """Remote MCP server definitions.
+
+    **In v1**: silently dropped; no MCP connection is established.
+    """
 
     metadata: Metadata
     """Free-form metadata attached to the request.
@@ -120,8 +144,23 @@ class MessageCreateParamsBase(TypedDict, total=False):
     Currently only `user_id` Additional fields are accepted but ignored.
     """
 
+    output_config: OutputConfig
+    """Output configuration."""
+
+    output_format: Optional[object]
+    """Deprecated structured-output setting.
+
+    **In v1**: silently dropped; structured output is not supported.
+    """
+
     service_tier: Optional[Literal["auto", "standard_only"]]
     """Service-tier preference. **In v1**: silently dropped"""
+
+    speed: Optional[str]
+    """Generation speed preference (`standard` or `fast`).
+
+    Accepted for Anthropic API compatibility.
+    """
 
     stop_sequences: Optional[SequenceNotStr[str]]
     """Custom strings that, when generated, cause the model to stop."""
@@ -918,6 +957,20 @@ class Message(TypedDict, total=False):
     """
 
 
+class CacheControl(TypedDict, total=False):
+    """Prompt-caching control. Accepted for Anthropic API compatibility."""
+
+    type: Required[Literal["ephemeral"]]
+
+    ttl: Literal["5m", "1h"]
+
+
+class Diagnostics(TypedDict, total=False):
+    """Request diagnostics. Accepted for Anthropic API compatibility."""
+
+    previous_message_id: Optional[str]
+
+
 class Metadata(  # type: ignore[call-arg]
     TypedDict,
     total=False,
@@ -933,6 +986,13 @@ class Metadata(  # type: ignore[call-arg]
 
     Mapped internally to the Chat Completions `user` field.
     """
+
+
+class OutputConfig(TypedDict, total=False):
+    """Output configuration."""
+
+    effort: Literal["low", "medium", "high", "xhigh", "max"]
+    """Reasoning effort for models that support it."""
 
 
 class SystemSystemTextBlockArrayCacheControl(TypedDict, total=False):

@@ -69,11 +69,23 @@ class CompletionCreateParamsBase(TypedDict, total=False):
     [models](https://docs.sambanova.ai/docs/en/models/sambacloud-models)
     """
 
+    audio: Optional[object]
+    """Audio-output parameters.
+
+    Accepted for OpenAI API compatibility; audio output is not supported.
+    """
+
     chat_template_kwargs: Optional[ChatTemplateKwargs]
     """A dictionary of additional keyword arguments to pass into the chat template.
 
     Use this to provide extra context or parameters that the model's chat template
     can process. Keys must be strings; values may be any valid JSON type.
+    """
+
+    enable_queue_metrics: Optional[bool]
+    """
+    If true, the response includes a `queue_metrics` object with queueing metrics
+    for the request.
     """
 
     frequency_penalty: float
@@ -82,6 +94,25 @@ class CompletionCreateParamsBase(TypedDict, total=False):
     Positive values penalize new tokens based on their existing frequency in the
     text so far, decreasing the model's likelihood to repeat the same line verbatim.
     Not currently implemented; accepted for API compatibility
+    """
+
+    function_call: Union[str, object, None]
+    """Deprecated OpenAI field, replaced by `tool_choice`.
+
+    Accepted for OpenAI API compatibility; has no effect.
+    """
+
+    functions: Optional[Iterable[object]]
+    """Deprecated OpenAI field, replaced by `tools`.
+
+    Accepted for OpenAI API compatibility; the deprecated function-calling mechanism
+    is not implemented.
+    """
+
+    ignore_eos: Optional[bool]
+    """
+    Whether to ignore the EOS token and continue generating tokens after the EOS
+    token is generated.
     """
 
     logit_bias: Optional[object]
@@ -116,6 +147,30 @@ class CompletionCreateParamsBase(TypedDict, total=False):
     context length.
     """
 
+    metadata: Optional[object]
+    """Request metadata. Accepted for OpenAI API compatibility; has no effect."""
+
+    min_p: Optional[float]
+    """Minimum-probability sampling floor. Accepted for compatibility; has no effect."""
+
+    min_tokens: Optional[int]
+    """Minimum number of tokens to generate.
+
+    Accepted for compatibility; has no effect.
+    """
+
+    modalities: Optional[SequenceNotStr[str]]
+    """Output modalities.
+
+    Accepted for OpenAI API compatibility; only text output is generated.
+    """
+
+    moderation: Union[str, object, None]
+    """Moderation configuration.
+
+    Accepted for OpenAI API compatibility; moderation is not implemented.
+    """
+
     n: Optional[int]
     """
     How many completions to generate for each prompt. **Note:** Because this
@@ -126,6 +181,12 @@ class CompletionCreateParamsBase(TypedDict, total=False):
     parallel_tool_calls: Optional[bool]
     """Whether to enable parallel function calling during tool use."""
 
+    prediction: Optional[object]
+    """Predicted-output configuration.
+
+    Accepted for OpenAI API compatibility; has no effect.
+    """
+
     presence_penalty: Optional[float]
     """Number between -2.0 and 2.0.
 
@@ -133,6 +194,15 @@ class CompletionCreateParamsBase(TypedDict, total=False):
     far, increasing the model's likelihood to talk about new topics. Not currently
     implemented; accepted for API compatibility
     """
+
+    prompt_cache_key: Optional[str]
+    """Prompt-cache key. Accepted for OpenAI API compatibility; has no effect."""
+
+    prompt_cache_options: Optional[object]
+    """Prompt-cache options. Accepted for OpenAI API compatibility; has no effect."""
+
+    prompt_cache_retention: Optional[str]
+    """Prompt-cache retention. Accepted for OpenAI API compatibility; has no effect."""
 
     reasoning_effort: Optional[Literal["low", "medium", "high"]]
     """
@@ -163,6 +233,12 @@ class CompletionCreateParamsBase(TypedDict, total=False):
     text generation
     """
 
+    safety_identifier: Optional[str]
+    """End-user identifier for safety monitoring.
+
+    Accepted for OpenAI API compatibility; has no effect.
+    """
+
     seed: Optional[int]
     """
     If specified, our system will make a best effort to sample deterministically,
@@ -171,10 +247,26 @@ class CompletionCreateParamsBase(TypedDict, total=False):
     `system_fingerprint` response parameter to monitor changes in the backend.
     """
 
+    service_tier: Optional[str]
+    """Service tier.
+
+    Accepted for OpenAI API compatibility; differentiated service tiers are not
+    implemented, so every request uses the same tier.
+    """
+
     stop: Union[Optional[str], SequenceNotStr[str], None]
     """Sequences where the API will stop generating tokens.
 
     The returned text will not contain the stop sequence.
+    """
+
+    stop_sequences: Union[str, SequenceNotStr[str], None]
+    """Sequences where the model stops generating the response. Same as `stop`."""
+
+    store: Optional[bool]
+    """Whether to store the request.
+
+    Accepted for OpenAI API compatibility; requests are not stored.
     """
 
     stream_options: Optional[StreamOptions]
@@ -227,6 +319,18 @@ class CompletionCreateParamsBase(TypedDict, total=False):
     model considers the results of the tokens with top_p probability mass. So 0.1
     means only the tokens comprising the top 10% probability mass are considered. Is
     recommended altering this, top_k or temperature but not more than one of these.
+    """
+
+    user: Optional[str]
+    """A unique identifier representing your end-user."""
+
+    verbosity: Optional[str]
+    """Response-verbosity hint. Accepted for OpenAI API compatibility; has no effect."""
+
+    web_search_options: Optional[object]
+    """Web-search configuration.
+
+    Accepted for OpenAI API compatibility; built-in web search is not supported.
     """
 
 

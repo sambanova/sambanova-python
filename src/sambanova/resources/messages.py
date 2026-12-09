@@ -66,9 +66,17 @@ class MessagesResource(SyncAPIResource):
                 "gpt-oss-120b",
             ],
         ],
+        cache_control: Optional[message_create_params.CacheControl] | Omit = omit,
         container: Optional[str] | Omit = omit,
+        context_management: Optional[object] | Omit = omit,
+        diagnostics: Optional[message_create_params.Diagnostics] | Omit = omit,
+        inference_geo: Optional[str] | Omit = omit,
+        mcp_servers: Optional[Iterable[object]] | Omit = omit,
         metadata: message_create_params.Metadata | Omit = omit,
+        output_config: message_create_params.OutputConfig | Omit = omit,
+        output_format: Optional[object] | Omit = omit,
         service_tier: Optional[Literal["auto", "standard_only"]] | Omit = omit,
+        speed: Optional[str] | Omit = omit,
         stop_sequences: Optional[SequenceNotStr[str]] | Omit = omit,
         stream: Optional[Literal[False]] | Omit = omit,
         system: Union[str, Iterable[message_create_params.SystemSystemTextBlockArray]] | Omit = omit,
@@ -105,12 +113,32 @@ class MessagesResource(SyncAPIResource):
           model: The model ID to use (e.g. gpt-oss-120b). See available
               [models](https://docs.sambanova.ai/docs/en/models/sambacloud-models)
 
+          cache_control: Prompt-caching control. Accepted for Anthropic API compatibility.
+
           container: Existing code-execution container ID to reuse. **In v1**: silently dropped
+
+          context_management: Context-editing configuration. **In v1**: silently dropped; context editing is
+              not implemented.
+
+          diagnostics: Request diagnostics. Accepted for Anthropic API compatibility.
+
+          inference_geo: Inference region preference. Accepted for Anthropic API compatibility.
+
+          mcp_servers: Remote MCP server definitions. **In v1**: silently dropped; no MCP connection is
+              established.
 
           metadata: Free-form metadata attached to the request. Currently only `user_id` Additional
               fields are accepted but ignored.
 
+          output_config: Output configuration.
+
+          output_format: Deprecated structured-output setting. **In v1**: silently dropped; structured
+              output is not supported.
+
           service_tier: Service-tier preference. **In v1**: silently dropped
+
+          speed: Generation speed preference (`standard` or `fast`). Accepted for Anthropic API
+              compatibility.
 
           stop_sequences: Custom strings that, when generated, cause the model to stop.
 
@@ -170,9 +198,17 @@ class MessagesResource(SyncAPIResource):
             ],
         ],
         stream: Literal[True],
+        cache_control: Optional[message_create_params.CacheControl] | Omit = omit,
         container: Optional[str] | Omit = omit,
+        context_management: Optional[object] | Omit = omit,
+        diagnostics: Optional[message_create_params.Diagnostics] | Omit = omit,
+        inference_geo: Optional[str] | Omit = omit,
+        mcp_servers: Optional[Iterable[object]] | Omit = omit,
         metadata: message_create_params.Metadata | Omit = omit,
+        output_config: message_create_params.OutputConfig | Omit = omit,
+        output_format: Optional[object] | Omit = omit,
         service_tier: Optional[Literal["auto", "standard_only"]] | Omit = omit,
+        speed: Optional[str] | Omit = omit,
         stop_sequences: Optional[SequenceNotStr[str]] | Omit = omit,
         system: Union[str, Iterable[message_create_params.SystemSystemTextBlockArray]] | Omit = omit,
         temperature: Optional[float] | Omit = omit,
@@ -211,12 +247,32 @@ class MessagesResource(SyncAPIResource):
           stream: If true, the response is a sequence of Server-Sent Events whose payloads conform
               to `MessageStreamEvent`.
 
+          cache_control: Prompt-caching control. Accepted for Anthropic API compatibility.
+
           container: Existing code-execution container ID to reuse. **In v1**: silently dropped
+
+          context_management: Context-editing configuration. **In v1**: silently dropped; context editing is
+              not implemented.
+
+          diagnostics: Request diagnostics. Accepted for Anthropic API compatibility.
+
+          inference_geo: Inference region preference. Accepted for Anthropic API compatibility.
+
+          mcp_servers: Remote MCP server definitions. **In v1**: silently dropped; no MCP connection is
+              established.
 
           metadata: Free-form metadata attached to the request. Currently only `user_id` Additional
               fields are accepted but ignored.
 
+          output_config: Output configuration.
+
+          output_format: Deprecated structured-output setting. **In v1**: silently dropped; structured
+              output is not supported.
+
           service_tier: Service-tier preference. **In v1**: silently dropped
+
+          speed: Generation speed preference (`standard` or `fast`). Accepted for Anthropic API
+              compatibility.
 
           stop_sequences: Custom strings that, when generated, cause the model to stop.
 
@@ -273,9 +329,17 @@ class MessagesResource(SyncAPIResource):
             ],
         ],
         stream: bool,
+        cache_control: Optional[message_create_params.CacheControl] | Omit = omit,
         container: Optional[str] | Omit = omit,
+        context_management: Optional[object] | Omit = omit,
+        diagnostics: Optional[message_create_params.Diagnostics] | Omit = omit,
+        inference_geo: Optional[str] | Omit = omit,
+        mcp_servers: Optional[Iterable[object]] | Omit = omit,
         metadata: message_create_params.Metadata | Omit = omit,
+        output_config: message_create_params.OutputConfig | Omit = omit,
+        output_format: Optional[object] | Omit = omit,
         service_tier: Optional[Literal["auto", "standard_only"]] | Omit = omit,
+        speed: Optional[str] | Omit = omit,
         stop_sequences: Optional[SequenceNotStr[str]] | Omit = omit,
         system: Union[str, Iterable[message_create_params.SystemSystemTextBlockArray]] | Omit = omit,
         temperature: Optional[float] | Omit = omit,
@@ -314,12 +378,32 @@ class MessagesResource(SyncAPIResource):
           stream: If true, the response is a sequence of Server-Sent Events whose payloads conform
               to `MessageStreamEvent`.
 
+          cache_control: Prompt-caching control. Accepted for Anthropic API compatibility.
+
           container: Existing code-execution container ID to reuse. **In v1**: silently dropped
+
+          context_management: Context-editing configuration. **In v1**: silently dropped; context editing is
+              not implemented.
+
+          diagnostics: Request diagnostics. Accepted for Anthropic API compatibility.
+
+          inference_geo: Inference region preference. Accepted for Anthropic API compatibility.
+
+          mcp_servers: Remote MCP server definitions. **In v1**: silently dropped; no MCP connection is
+              established.
 
           metadata: Free-form metadata attached to the request. Currently only `user_id` Additional
               fields are accepted but ignored.
 
+          output_config: Output configuration.
+
+          output_format: Deprecated structured-output setting. **In v1**: silently dropped; structured
+              output is not supported.
+
           service_tier: Service-tier preference. **In v1**: silently dropped
+
+          speed: Generation speed preference (`standard` or `fast`). Accepted for Anthropic API
+              compatibility.
 
           stop_sequences: Custom strings that, when generated, cause the model to stop.
 
@@ -375,9 +459,17 @@ class MessagesResource(SyncAPIResource):
                 "gpt-oss-120b",
             ],
         ],
+        cache_control: Optional[message_create_params.CacheControl] | Omit = omit,
         container: Optional[str] | Omit = omit,
+        context_management: Optional[object] | Omit = omit,
+        diagnostics: Optional[message_create_params.Diagnostics] | Omit = omit,
+        inference_geo: Optional[str] | Omit = omit,
+        mcp_servers: Optional[Iterable[object]] | Omit = omit,
         metadata: message_create_params.Metadata | Omit = omit,
+        output_config: message_create_params.OutputConfig | Omit = omit,
+        output_format: Optional[object] | Omit = omit,
         service_tier: Optional[Literal["auto", "standard_only"]] | Omit = omit,
+        speed: Optional[str] | Omit = omit,
         stop_sequences: Optional[SequenceNotStr[str]] | Omit = omit,
         stream: Optional[Literal[False]] | Literal[True] | Omit = omit,
         system: Union[str, Iterable[message_create_params.SystemSystemTextBlockArray]] | Omit = omit,
@@ -403,9 +495,17 @@ class MessagesResource(SyncAPIResource):
                     "max_tokens": max_tokens,
                     "messages": messages,
                     "model": model,
+                    "cache_control": cache_control,
                     "container": container,
+                    "context_management": context_management,
+                    "diagnostics": diagnostics,
+                    "inference_geo": inference_geo,
+                    "mcp_servers": mcp_servers,
                     "metadata": metadata,
+                    "output_config": output_config,
+                    "output_format": output_format,
                     "service_tier": service_tier,
+                    "speed": speed,
                     "stop_sequences": stop_sequences,
                     "stream": stream,
                     "system": system,
@@ -539,9 +639,17 @@ class AsyncMessagesResource(AsyncAPIResource):
                 "gpt-oss-120b",
             ],
         ],
+        cache_control: Optional[message_create_params.CacheControl] | Omit = omit,
         container: Optional[str] | Omit = omit,
+        context_management: Optional[object] | Omit = omit,
+        diagnostics: Optional[message_create_params.Diagnostics] | Omit = omit,
+        inference_geo: Optional[str] | Omit = omit,
+        mcp_servers: Optional[Iterable[object]] | Omit = omit,
         metadata: message_create_params.Metadata | Omit = omit,
+        output_config: message_create_params.OutputConfig | Omit = omit,
+        output_format: Optional[object] | Omit = omit,
         service_tier: Optional[Literal["auto", "standard_only"]] | Omit = omit,
+        speed: Optional[str] | Omit = omit,
         stop_sequences: Optional[SequenceNotStr[str]] | Omit = omit,
         stream: Optional[Literal[False]] | Omit = omit,
         system: Union[str, Iterable[message_create_params.SystemSystemTextBlockArray]] | Omit = omit,
@@ -578,12 +686,32 @@ class AsyncMessagesResource(AsyncAPIResource):
           model: The model ID to use (e.g. gpt-oss-120b). See available
               [models](https://docs.sambanova.ai/docs/en/models/sambacloud-models)
 
+          cache_control: Prompt-caching control. Accepted for Anthropic API compatibility.
+
           container: Existing code-execution container ID to reuse. **In v1**: silently dropped
+
+          context_management: Context-editing configuration. **In v1**: silently dropped; context editing is
+              not implemented.
+
+          diagnostics: Request diagnostics. Accepted for Anthropic API compatibility.
+
+          inference_geo: Inference region preference. Accepted for Anthropic API compatibility.
+
+          mcp_servers: Remote MCP server definitions. **In v1**: silently dropped; no MCP connection is
+              established.
 
           metadata: Free-form metadata attached to the request. Currently only `user_id` Additional
               fields are accepted but ignored.
 
+          output_config: Output configuration.
+
+          output_format: Deprecated structured-output setting. **In v1**: silently dropped; structured
+              output is not supported.
+
           service_tier: Service-tier preference. **In v1**: silently dropped
+
+          speed: Generation speed preference (`standard` or `fast`). Accepted for Anthropic API
+              compatibility.
 
           stop_sequences: Custom strings that, when generated, cause the model to stop.
 
@@ -643,9 +771,17 @@ class AsyncMessagesResource(AsyncAPIResource):
             ],
         ],
         stream: Literal[True],
+        cache_control: Optional[message_create_params.CacheControl] | Omit = omit,
         container: Optional[str] | Omit = omit,
+        context_management: Optional[object] | Omit = omit,
+        diagnostics: Optional[message_create_params.Diagnostics] | Omit = omit,
+        inference_geo: Optional[str] | Omit = omit,
+        mcp_servers: Optional[Iterable[object]] | Omit = omit,
         metadata: message_create_params.Metadata | Omit = omit,
+        output_config: message_create_params.OutputConfig | Omit = omit,
+        output_format: Optional[object] | Omit = omit,
         service_tier: Optional[Literal["auto", "standard_only"]] | Omit = omit,
+        speed: Optional[str] | Omit = omit,
         stop_sequences: Optional[SequenceNotStr[str]] | Omit = omit,
         system: Union[str, Iterable[message_create_params.SystemSystemTextBlockArray]] | Omit = omit,
         temperature: Optional[float] | Omit = omit,
@@ -684,12 +820,32 @@ class AsyncMessagesResource(AsyncAPIResource):
           stream: If true, the response is a sequence of Server-Sent Events whose payloads conform
               to `MessageStreamEvent`.
 
+          cache_control: Prompt-caching control. Accepted for Anthropic API compatibility.
+
           container: Existing code-execution container ID to reuse. **In v1**: silently dropped
+
+          context_management: Context-editing configuration. **In v1**: silently dropped; context editing is
+              not implemented.
+
+          diagnostics: Request diagnostics. Accepted for Anthropic API compatibility.
+
+          inference_geo: Inference region preference. Accepted for Anthropic API compatibility.
+
+          mcp_servers: Remote MCP server definitions. **In v1**: silently dropped; no MCP connection is
+              established.
 
           metadata: Free-form metadata attached to the request. Currently only `user_id` Additional
               fields are accepted but ignored.
 
+          output_config: Output configuration.
+
+          output_format: Deprecated structured-output setting. **In v1**: silently dropped; structured
+              output is not supported.
+
           service_tier: Service-tier preference. **In v1**: silently dropped
+
+          speed: Generation speed preference (`standard` or `fast`). Accepted for Anthropic API
+              compatibility.
 
           stop_sequences: Custom strings that, when generated, cause the model to stop.
 
@@ -746,9 +902,17 @@ class AsyncMessagesResource(AsyncAPIResource):
             ],
         ],
         stream: bool,
+        cache_control: Optional[message_create_params.CacheControl] | Omit = omit,
         container: Optional[str] | Omit = omit,
+        context_management: Optional[object] | Omit = omit,
+        diagnostics: Optional[message_create_params.Diagnostics] | Omit = omit,
+        inference_geo: Optional[str] | Omit = omit,
+        mcp_servers: Optional[Iterable[object]] | Omit = omit,
         metadata: message_create_params.Metadata | Omit = omit,
+        output_config: message_create_params.OutputConfig | Omit = omit,
+        output_format: Optional[object] | Omit = omit,
         service_tier: Optional[Literal["auto", "standard_only"]] | Omit = omit,
+        speed: Optional[str] | Omit = omit,
         stop_sequences: Optional[SequenceNotStr[str]] | Omit = omit,
         system: Union[str, Iterable[message_create_params.SystemSystemTextBlockArray]] | Omit = omit,
         temperature: Optional[float] | Omit = omit,
@@ -787,12 +951,32 @@ class AsyncMessagesResource(AsyncAPIResource):
           stream: If true, the response is a sequence of Server-Sent Events whose payloads conform
               to `MessageStreamEvent`.
 
+          cache_control: Prompt-caching control. Accepted for Anthropic API compatibility.
+
           container: Existing code-execution container ID to reuse. **In v1**: silently dropped
+
+          context_management: Context-editing configuration. **In v1**: silently dropped; context editing is
+              not implemented.
+
+          diagnostics: Request diagnostics. Accepted for Anthropic API compatibility.
+
+          inference_geo: Inference region preference. Accepted for Anthropic API compatibility.
+
+          mcp_servers: Remote MCP server definitions. **In v1**: silently dropped; no MCP connection is
+              established.
 
           metadata: Free-form metadata attached to the request. Currently only `user_id` Additional
               fields are accepted but ignored.
 
+          output_config: Output configuration.
+
+          output_format: Deprecated structured-output setting. **In v1**: silently dropped; structured
+              output is not supported.
+
           service_tier: Service-tier preference. **In v1**: silently dropped
+
+          speed: Generation speed preference (`standard` or `fast`). Accepted for Anthropic API
+              compatibility.
 
           stop_sequences: Custom strings that, when generated, cause the model to stop.
 
@@ -848,9 +1032,17 @@ class AsyncMessagesResource(AsyncAPIResource):
                 "gpt-oss-120b",
             ],
         ],
+        cache_control: Optional[message_create_params.CacheControl] | Omit = omit,
         container: Optional[str] | Omit = omit,
+        context_management: Optional[object] | Omit = omit,
+        diagnostics: Optional[message_create_params.Diagnostics] | Omit = omit,
+        inference_geo: Optional[str] | Omit = omit,
+        mcp_servers: Optional[Iterable[object]] | Omit = omit,
         metadata: message_create_params.Metadata | Omit = omit,
+        output_config: message_create_params.OutputConfig | Omit = omit,
+        output_format: Optional[object] | Omit = omit,
         service_tier: Optional[Literal["auto", "standard_only"]] | Omit = omit,
+        speed: Optional[str] | Omit = omit,
         stop_sequences: Optional[SequenceNotStr[str]] | Omit = omit,
         stream: Optional[Literal[False]] | Literal[True] | Omit = omit,
         system: Union[str, Iterable[message_create_params.SystemSystemTextBlockArray]] | Omit = omit,
@@ -876,9 +1068,17 @@ class AsyncMessagesResource(AsyncAPIResource):
                     "max_tokens": max_tokens,
                     "messages": messages,
                     "model": model,
+                    "cache_control": cache_control,
                     "container": container,
+                    "context_management": context_management,
+                    "diagnostics": diagnostics,
+                    "inference_geo": inference_geo,
+                    "mcp_servers": mcp_servers,
                     "metadata": metadata,
+                    "output_config": output_config,
+                    "output_format": output_format,
                     "service_tier": service_tier,
+                    "speed": speed,
                     "stop_sequences": stop_sequences,
                     "stream": stream,
                     "system": system,
