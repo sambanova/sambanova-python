@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.15.0](https://github.com/sambanova/sambanova-python/compare/v1.14.1...v1.15.0) (2026-12-09)
+
+
+### Features
+
+* **api:** add accepted chat completions and Messages request parameters (DOC-2957) ([94288bd](https://github.com/sambanova/sambanova-python/commit/94288bde57304918f9413a3a2e50055a0b813d84))
+
 ## [1.14.1](https://github.com/sambanova/sambanova-python/compare/v1.14.0...v1.14.1) (2026-11-19)
 
 
