@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.16.0](https://github.com/sambanova/sambanova-python/compare/v1.15.0...v1.16.0) (2026-12-14)
+
+
+### Features
+
+* **api:** align schemas with SambaStack 3.0.1 strict validation and add 3.0.1 models ([369e6bd](https://github.com/sambanova/sambanova-python/commit/369e6bdef681c72d17cf7b0925f19df985cb94df))
+
 ## [1.15.0](https://github.com/sambanova/sambanova-python/compare/v1.14.1...v1.15.0) (2026-12-09)
 
 
