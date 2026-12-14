@@ -26,6 +26,8 @@ class CompletionCreateParamsBase(TypedDict, total=False):
                 "Meta-Llama-3.3-70B-Instruct",
                 "MiniMax-M3",
                 "MiniMax-M3.1-Flash",
+                "Nemotron-3-Ultra",
+                "Qwen3-235B-A22B-Instruct-2507",
                 "gpt-oss-120b",
             ],
         ]

@@ -103,6 +103,8 @@ class MessageCreateParamsBase(TypedDict, total=False):
                 "Meta-Llama-3.3-70B-Instruct",
                 "MiniMax-M3",
                 "MiniMax-M3.1-Flash",
+                "Nemotron-3-Ultra",
+                "Qwen3-235B-A22B-Instruct-2507",
                 "gemma-4-31B-it",
                 "gpt-oss-120b",
             ],
@@ -114,10 +116,10 @@ class MessageCreateParamsBase(TypedDict, total=False):
     [models](https://docs.sambanova.ai/docs/en/models/sambacloud-models)
     """
 
-    cache_control: Optional[CacheControl]
+    cache_control: CacheControl
     """Prompt-caching control. Accepted for Anthropic API compatibility."""
 
-    container: Optional[str]
+    container: str
     """Existing code-execution container ID to reuse. **In v1**: silently dropped"""
 
     context_management: Optional[object]
@@ -129,10 +131,10 @@ class MessageCreateParamsBase(TypedDict, total=False):
     diagnostics: Optional[Diagnostics]
     """Request diagnostics. Accepted for Anthropic API compatibility."""
 
-    inference_geo: Optional[str]
+    inference_geo: str
     """Inference region preference. Accepted for Anthropic API compatibility."""
 
-    mcp_servers: Optional[Iterable[object]]
+    mcp_servers: Iterable[object]
     """Remote MCP server definitions.
 
     **In v1**: silently dropped; no MCP connection is established.
@@ -150,19 +152,19 @@ class MessageCreateParamsBase(TypedDict, total=False):
     output_format: Optional[object]
     """Deprecated structured-output setting.
 
-    **In v1**: silently dropped; structured output is not supported.
+    Only `null` (unset) is accepted; structured output is not supported.
     """
 
-    service_tier: Optional[Literal["auto", "standard_only"]]
+    service_tier: Literal["auto", "standard_only"]
     """Service-tier preference. **In v1**: silently dropped"""
 
-    speed: Optional[str]
+    speed: Optional[Literal["standard", "fast"]]
     """Generation speed preference (`standard` or `fast`).
 
     Accepted for Anthropic API compatibility.
     """
 
-    stop_sequences: Optional[SequenceNotStr[str]]
+    stop_sequences: SequenceNotStr[str]
     """Custom strings that, when generated, cause the model to stop."""
 
     system: Union[str, Iterable[SystemSystemTextBlockArray]]
@@ -174,8 +176,8 @@ class MessageCreateParamsBase(TypedDict, total=False):
     message.
     """
 
-    temperature: Optional[float]
-    """Sampling temperature in `[0.0, 2.0]`.
+    temperature: float
+    """Sampling temperature in `[0.0, 1.0]`.
 
     Higher values produce more random output, lower values more deterministic.
     Adjust only one of `temperature`, `top_p`, `top_k`.
@@ -184,24 +186,23 @@ class MessageCreateParamsBase(TypedDict, total=False):
     thinking: Thinking
     """Controls Anthropic-style extended thinking.
 
-    **In v1**: only `type:"disabled"` is silently accepted as a no-op;
-    `type:"enabled"` and `type:"adaptive"` return a 400 `invalid_request_error`
-    (`unsupported_parameter`).
+    `GLM-5.3`, `gpt-oss-120b` and `gpt-oss-20b` always reason, so `type:"disabled"`
+    returns a 400 error for them.
     """
 
-    tool_choice: Optional[ToolChoice]
+    tool_choice: ToolChoice
     """How the model should choose from the provided tools."""
 
-    tools: Optional[Iterable[Tool]]
+    tools: Iterable[Tool]
     """Tool definitions the model may call."""
 
-    top_k: Optional[int]
+    top_k: int
     """Top-k sampling.
 
     Considers only the K most likely tokens at each step. Must be at least 1.
     """
 
-    top_p: Optional[float]
+    top_p: float
     """Nucleus sampling.
 
     Considers tokens with cumulative probability mass up to `top_p`.
@@ -994,6 +995,12 @@ class OutputConfig(TypedDict, total=False):
     effort: Literal["low", "medium", "high", "xhigh", "max"]
     """Reasoning effort for models that support it."""
 
+    format: Optional[object]
+    """Structured-output setting.
+
+    Only `null` (unset) is accepted; structured output is not supported.
+    """
+
 
 class SystemSystemTextBlockArrayCacheControl(TypedDict, total=False):
     """
@@ -1180,7 +1187,7 @@ class Tool(TypedDict, total=False):
 
 
 class MessageCreateParamsNonStreaming(MessageCreateParamsBase, total=False):
-    stream: Optional[Literal[False]]
+    stream: Literal[False]
     """
     If true, the response is a sequence of Server-Sent Events whose payloads conform
     to `MessageStreamEvent`.

@@ -276,11 +276,11 @@ class ResponseOutputItemAddedEventItemResponseMessageContentContentPartArrayResp
     type: Literal["input_image"]
     """The type of this content part. Always "input_image"."""
 
-    detail: Optional[Literal["auto", "low", "high"]] = None
-    """The detail level for image processing.
+    detail: Optional[Literal["auto", "original"]] = None
+    """Image processing detail.
 
-    "auto" lets the model decide. "low" uses a fixed low-res tile. "high" enables
-    high-res tiling.
+    Every image is processed with the model's single fixed pipeline, so only `auto`
+    and `original` are accepted; `low` and `high` return a 400 error.
     """
 
 
@@ -1319,11 +1319,11 @@ class ResponseOutputItemDoneEventItemResponseMessageContentContentPartArrayRespo
     type: Literal["input_image"]
     """The type of this content part. Always "input_image"."""
 
-    detail: Optional[Literal["auto", "low", "high"]] = None
-    """The detail level for image processing.
+    detail: Optional[Literal["auto", "original"]] = None
+    """Image processing detail.
 
-    "auto" lets the model decide. "low" uses a fixed low-res tile. "high" enables
-    high-res tiling.
+    Every image is processed with the model's single fixed pipeline, so only `auto`
+    and `original` are accepted; `low` and `high` return a 400 error.
     """
 
 

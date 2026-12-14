@@ -95,9 +95,8 @@ class MessageCountTokensParams(TypedDict, total=False):
     thinking: Thinking
     """Controls Anthropic-style extended thinking.
 
-    **In v1**: only `type:"disabled"` is silently accepted as a no-op;
-    `type:"enabled"` and `type:"adaptive"` return a 400 `invalid_request_error`
-    (`unsupported_parameter`).
+    `GLM-5.3`, `gpt-oss-120b` and `gpt-oss-20b` always reason, so `type:"disabled"`
+    returns a 400 error for them.
     """
 
     tool_choice: ToolChoice

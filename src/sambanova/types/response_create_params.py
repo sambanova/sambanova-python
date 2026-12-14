@@ -46,7 +46,18 @@ class ResponseCreateParamsBase(TypedDict, total=False):
     """
 
     model: Required[
-        Union[str, Literal["GLM-5.3", "MiniMax-M3", "MiniMax-M3.1-Flash", "gemma-4-31B-it", "gpt-oss-120b"]]
+        Union[
+            str,
+            Literal[
+                "GLM-5.3",
+                "MiniMax-M3",
+                "MiniMax-M3.1-Flash",
+                "Nemotron-3-Ultra",
+                "Qwen3-235B-A22B-Instruct-2507",
+                "gemma-4-31B-it",
+                "gpt-oss-120b",
+            ],
+        ]
     ]
     """The model ID to use (e.g.
 
@@ -295,11 +306,11 @@ class InputInputItemListResponseMessageContentContentPartArrayResponseImageConte
     type: Required[Literal["input_image"]]
     """The type of this content part. Always "input_image"."""
 
-    detail: Optional[Literal["auto", "low", "high"]]
-    """The detail level for image processing.
+    detail: Optional[Literal["auto", "original"]]
+    """Image processing detail.
 
-    "auto" lets the model decide. "low" uses a fixed low-res tile. "high" enables
-    high-res tiling.
+    Every image is processed with the model's single fixed pipeline, so only `auto`
+    and `original` are accepted; `low` and `high` return a 400 error.
     """
 
 
