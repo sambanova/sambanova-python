@@ -62,30 +62,32 @@ class MessagesResource(SyncAPIResource):
                 "Meta-Llama-3.3-70B-Instruct",
                 "MiniMax-M3",
                 "MiniMax-M3.1-Flash",
+                "Nemotron-3-Ultra",
+                "Qwen3-235B-A22B-Instruct-2507",
                 "gemma-4-31B-it",
                 "gpt-oss-120b",
             ],
         ],
-        cache_control: Optional[message_create_params.CacheControl] | Omit = omit,
-        container: Optional[str] | Omit = omit,
+        cache_control: message_create_params.CacheControl | Omit = omit,
+        container: str | Omit = omit,
         context_management: Optional[object] | Omit = omit,
         diagnostics: Optional[message_create_params.Diagnostics] | Omit = omit,
-        inference_geo: Optional[str] | Omit = omit,
-        mcp_servers: Optional[Iterable[object]] | Omit = omit,
+        inference_geo: str | Omit = omit,
+        mcp_servers: Iterable[object] | Omit = omit,
         metadata: message_create_params.Metadata | Omit = omit,
         output_config: message_create_params.OutputConfig | Omit = omit,
         output_format: Optional[object] | Omit = omit,
-        service_tier: Optional[Literal["auto", "standard_only"]] | Omit = omit,
-        speed: Optional[str] | Omit = omit,
-        stop_sequences: Optional[SequenceNotStr[str]] | Omit = omit,
-        stream: Optional[Literal[False]] | Omit = omit,
+        service_tier: Literal["auto", "standard_only"] | Omit = omit,
+        speed: Optional[Literal["standard", "fast"]] | Omit = omit,
+        stop_sequences: SequenceNotStr[str] | Omit = omit,
+        stream: Literal[False] | Omit = omit,
         system: Union[str, Iterable[message_create_params.SystemSystemTextBlockArray]] | Omit = omit,
-        temperature: Optional[float] | Omit = omit,
+        temperature: float | Omit = omit,
         thinking: message_create_params.Thinking | Omit = omit,
-        tool_choice: Optional[message_create_params.ToolChoice] | Omit = omit,
-        tools: Optional[Iterable[message_create_params.Tool]] | Omit = omit,
-        top_k: Optional[int] | Omit = omit,
-        top_p: Optional[float] | Omit = omit,
+        tool_choice: message_create_params.ToolChoice | Omit = omit,
+        tools: Iterable[message_create_params.Tool] | Omit = omit,
+        top_k: int | Omit = omit,
+        top_p: float | Omit = omit,
         anthropic_version: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -132,8 +134,8 @@ class MessagesResource(SyncAPIResource):
 
           output_config: Output configuration.
 
-          output_format: Deprecated structured-output setting. **In v1**: silently dropped; structured
-              output is not supported.
+          output_format: Deprecated structured-output setting. Only `null` (unset) is accepted;
+              structured output is not supported.
 
           service_tier: Service-tier preference. **In v1**: silently dropped
 
@@ -150,13 +152,12 @@ class MessagesResource(SyncAPIResource):
               markers). Multiple text blocks are joined with newlines and prepended to the
               conversation as a `role: system` message.
 
-          temperature: Sampling temperature in `[0.0, 2.0]`. Higher values produce more random output,
+          temperature: Sampling temperature in `[0.0, 1.0]`. Higher values produce more random output,
               lower values more deterministic. Adjust only one of `temperature`, `top_p`,
               `top_k`.
 
-          thinking: Controls Anthropic-style extended thinking. **In v1**: only `type:"disabled"` is
-              silently accepted as a no-op; `type:"enabled"` and `type:"adaptive"` return a
-              400 `invalid_request_error` (`unsupported_parameter`).
+          thinking: Controls Anthropic-style extended thinking. `GLM-5.3`, `gpt-oss-120b` and
+              `gpt-oss-20b` always reason, so `type:"disabled"` returns a 400 error for them.
 
           tool_choice: How the model should choose from the provided tools.
 
@@ -193,30 +194,32 @@ class MessagesResource(SyncAPIResource):
                 "Meta-Llama-3.3-70B-Instruct",
                 "MiniMax-M3",
                 "MiniMax-M3.1-Flash",
+                "Nemotron-3-Ultra",
+                "Qwen3-235B-A22B-Instruct-2507",
                 "gemma-4-31B-it",
                 "gpt-oss-120b",
             ],
         ],
         stream: Literal[True],
-        cache_control: Optional[message_create_params.CacheControl] | Omit = omit,
-        container: Optional[str] | Omit = omit,
+        cache_control: message_create_params.CacheControl | Omit = omit,
+        container: str | Omit = omit,
         context_management: Optional[object] | Omit = omit,
         diagnostics: Optional[message_create_params.Diagnostics] | Omit = omit,
-        inference_geo: Optional[str] | Omit = omit,
-        mcp_servers: Optional[Iterable[object]] | Omit = omit,
+        inference_geo: str | Omit = omit,
+        mcp_servers: Iterable[object] | Omit = omit,
         metadata: message_create_params.Metadata | Omit = omit,
         output_config: message_create_params.OutputConfig | Omit = omit,
         output_format: Optional[object] | Omit = omit,
-        service_tier: Optional[Literal["auto", "standard_only"]] | Omit = omit,
-        speed: Optional[str] | Omit = omit,
-        stop_sequences: Optional[SequenceNotStr[str]] | Omit = omit,
+        service_tier: Literal["auto", "standard_only"] | Omit = omit,
+        speed: Optional[Literal["standard", "fast"]] | Omit = omit,
+        stop_sequences: SequenceNotStr[str] | Omit = omit,
         system: Union[str, Iterable[message_create_params.SystemSystemTextBlockArray]] | Omit = omit,
-        temperature: Optional[float] | Omit = omit,
+        temperature: float | Omit = omit,
         thinking: message_create_params.Thinking | Omit = omit,
-        tool_choice: Optional[message_create_params.ToolChoice] | Omit = omit,
-        tools: Optional[Iterable[message_create_params.Tool]] | Omit = omit,
-        top_k: Optional[int] | Omit = omit,
-        top_p: Optional[float] | Omit = omit,
+        tool_choice: message_create_params.ToolChoice | Omit = omit,
+        tools: Iterable[message_create_params.Tool] | Omit = omit,
+        top_k: int | Omit = omit,
+        top_p: float | Omit = omit,
         anthropic_version: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -266,8 +269,8 @@ class MessagesResource(SyncAPIResource):
 
           output_config: Output configuration.
 
-          output_format: Deprecated structured-output setting. **In v1**: silently dropped; structured
-              output is not supported.
+          output_format: Deprecated structured-output setting. Only `null` (unset) is accepted;
+              structured output is not supported.
 
           service_tier: Service-tier preference. **In v1**: silently dropped
 
@@ -281,13 +284,12 @@ class MessagesResource(SyncAPIResource):
               markers). Multiple text blocks are joined with newlines and prepended to the
               conversation as a `role: system` message.
 
-          temperature: Sampling temperature in `[0.0, 2.0]`. Higher values produce more random output,
+          temperature: Sampling temperature in `[0.0, 1.0]`. Higher values produce more random output,
               lower values more deterministic. Adjust only one of `temperature`, `top_p`,
               `top_k`.
 
-          thinking: Controls Anthropic-style extended thinking. **In v1**: only `type:"disabled"` is
-              silently accepted as a no-op; `type:"enabled"` and `type:"adaptive"` return a
-              400 `invalid_request_error` (`unsupported_parameter`).
+          thinking: Controls Anthropic-style extended thinking. `GLM-5.3`, `gpt-oss-120b` and
+              `gpt-oss-20b` always reason, so `type:"disabled"` returns a 400 error for them.
 
           tool_choice: How the model should choose from the provided tools.
 
@@ -324,30 +326,32 @@ class MessagesResource(SyncAPIResource):
                 "Meta-Llama-3.3-70B-Instruct",
                 "MiniMax-M3",
                 "MiniMax-M3.1-Flash",
+                "Nemotron-3-Ultra",
+                "Qwen3-235B-A22B-Instruct-2507",
                 "gemma-4-31B-it",
                 "gpt-oss-120b",
             ],
         ],
         stream: bool,
-        cache_control: Optional[message_create_params.CacheControl] | Omit = omit,
-        container: Optional[str] | Omit = omit,
+        cache_control: message_create_params.CacheControl | Omit = omit,
+        container: str | Omit = omit,
         context_management: Optional[object] | Omit = omit,
         diagnostics: Optional[message_create_params.Diagnostics] | Omit = omit,
-        inference_geo: Optional[str] | Omit = omit,
-        mcp_servers: Optional[Iterable[object]] | Omit = omit,
+        inference_geo: str | Omit = omit,
+        mcp_servers: Iterable[object] | Omit = omit,
         metadata: message_create_params.Metadata | Omit = omit,
         output_config: message_create_params.OutputConfig | Omit = omit,
         output_format: Optional[object] | Omit = omit,
-        service_tier: Optional[Literal["auto", "standard_only"]] | Omit = omit,
-        speed: Optional[str] | Omit = omit,
-        stop_sequences: Optional[SequenceNotStr[str]] | Omit = omit,
+        service_tier: Literal["auto", "standard_only"] | Omit = omit,
+        speed: Optional[Literal["standard", "fast"]] | Omit = omit,
+        stop_sequences: SequenceNotStr[str] | Omit = omit,
         system: Union[str, Iterable[message_create_params.SystemSystemTextBlockArray]] | Omit = omit,
-        temperature: Optional[float] | Omit = omit,
+        temperature: float | Omit = omit,
         thinking: message_create_params.Thinking | Omit = omit,
-        tool_choice: Optional[message_create_params.ToolChoice] | Omit = omit,
-        tools: Optional[Iterable[message_create_params.Tool]] | Omit = omit,
-        top_k: Optional[int] | Omit = omit,
-        top_p: Optional[float] | Omit = omit,
+        tool_choice: message_create_params.ToolChoice | Omit = omit,
+        tools: Iterable[message_create_params.Tool] | Omit = omit,
+        top_k: int | Omit = omit,
+        top_p: float | Omit = omit,
         anthropic_version: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -397,8 +401,8 @@ class MessagesResource(SyncAPIResource):
 
           output_config: Output configuration.
 
-          output_format: Deprecated structured-output setting. **In v1**: silently dropped; structured
-              output is not supported.
+          output_format: Deprecated structured-output setting. Only `null` (unset) is accepted;
+              structured output is not supported.
 
           service_tier: Service-tier preference. **In v1**: silently dropped
 
@@ -412,13 +416,12 @@ class MessagesResource(SyncAPIResource):
               markers). Multiple text blocks are joined with newlines and prepended to the
               conversation as a `role: system` message.
 
-          temperature: Sampling temperature in `[0.0, 2.0]`. Higher values produce more random output,
+          temperature: Sampling temperature in `[0.0, 1.0]`. Higher values produce more random output,
               lower values more deterministic. Adjust only one of `temperature`, `top_p`,
               `top_k`.
 
-          thinking: Controls Anthropic-style extended thinking. **In v1**: only `type:"disabled"` is
-              silently accepted as a no-op; `type:"enabled"` and `type:"adaptive"` return a
-              400 `invalid_request_error` (`unsupported_parameter`).
+          thinking: Controls Anthropic-style extended thinking. `GLM-5.3`, `gpt-oss-120b` and
+              `gpt-oss-20b` always reason, so `type:"disabled"` returns a 400 error for them.
 
           tool_choice: How the model should choose from the provided tools.
 
@@ -455,30 +458,32 @@ class MessagesResource(SyncAPIResource):
                 "Meta-Llama-3.3-70B-Instruct",
                 "MiniMax-M3",
                 "MiniMax-M3.1-Flash",
+                "Nemotron-3-Ultra",
+                "Qwen3-235B-A22B-Instruct-2507",
                 "gemma-4-31B-it",
                 "gpt-oss-120b",
             ],
         ],
-        cache_control: Optional[message_create_params.CacheControl] | Omit = omit,
-        container: Optional[str] | Omit = omit,
+        cache_control: message_create_params.CacheControl | Omit = omit,
+        container: str | Omit = omit,
         context_management: Optional[object] | Omit = omit,
         diagnostics: Optional[message_create_params.Diagnostics] | Omit = omit,
-        inference_geo: Optional[str] | Omit = omit,
-        mcp_servers: Optional[Iterable[object]] | Omit = omit,
+        inference_geo: str | Omit = omit,
+        mcp_servers: Iterable[object] | Omit = omit,
         metadata: message_create_params.Metadata | Omit = omit,
         output_config: message_create_params.OutputConfig | Omit = omit,
         output_format: Optional[object] | Omit = omit,
-        service_tier: Optional[Literal["auto", "standard_only"]] | Omit = omit,
-        speed: Optional[str] | Omit = omit,
-        stop_sequences: Optional[SequenceNotStr[str]] | Omit = omit,
-        stream: Optional[Literal[False]] | Literal[True] | Omit = omit,
+        service_tier: Literal["auto", "standard_only"] | Omit = omit,
+        speed: Optional[Literal["standard", "fast"]] | Omit = omit,
+        stop_sequences: SequenceNotStr[str] | Omit = omit,
+        stream: Literal[False] | Literal[True] | Omit = omit,
         system: Union[str, Iterable[message_create_params.SystemSystemTextBlockArray]] | Omit = omit,
-        temperature: Optional[float] | Omit = omit,
+        temperature: float | Omit = omit,
         thinking: message_create_params.Thinking | Omit = omit,
-        tool_choice: Optional[message_create_params.ToolChoice] | Omit = omit,
-        tools: Optional[Iterable[message_create_params.Tool]] | Omit = omit,
-        top_k: Optional[int] | Omit = omit,
-        top_p: Optional[float] | Omit = omit,
+        tool_choice: message_create_params.ToolChoice | Omit = omit,
+        tools: Iterable[message_create_params.Tool] | Omit = omit,
+        top_k: int | Omit = omit,
+        top_p: float | Omit = omit,
         anthropic_version: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -563,9 +568,8 @@ class MessagesResource(SyncAPIResource):
               markers). Multiple text blocks are joined with newlines and prepended to the
               conversation as a `role: system` message.
 
-          thinking: Controls Anthropic-style extended thinking. **In v1**: only `type:"disabled"` is
-              silently accepted as a no-op; `type:"enabled"` and `type:"adaptive"` return a
-              400 `invalid_request_error` (`unsupported_parameter`).
+          thinking: Controls Anthropic-style extended thinking. `GLM-5.3`, `gpt-oss-120b` and
+              `gpt-oss-20b` always reason, so `type:"disabled"` returns a 400 error for them.
 
           tool_choice: How the model should choose from the provided tools.
 
@@ -635,30 +639,32 @@ class AsyncMessagesResource(AsyncAPIResource):
                 "Meta-Llama-3.3-70B-Instruct",
                 "MiniMax-M3",
                 "MiniMax-M3.1-Flash",
+                "Nemotron-3-Ultra",
+                "Qwen3-235B-A22B-Instruct-2507",
                 "gemma-4-31B-it",
                 "gpt-oss-120b",
             ],
         ],
-        cache_control: Optional[message_create_params.CacheControl] | Omit = omit,
-        container: Optional[str] | Omit = omit,
+        cache_control: message_create_params.CacheControl | Omit = omit,
+        container: str | Omit = omit,
         context_management: Optional[object] | Omit = omit,
         diagnostics: Optional[message_create_params.Diagnostics] | Omit = omit,
-        inference_geo: Optional[str] | Omit = omit,
-        mcp_servers: Optional[Iterable[object]] | Omit = omit,
+        inference_geo: str | Omit = omit,
+        mcp_servers: Iterable[object] | Omit = omit,
         metadata: message_create_params.Metadata | Omit = omit,
         output_config: message_create_params.OutputConfig | Omit = omit,
         output_format: Optional[object] | Omit = omit,
-        service_tier: Optional[Literal["auto", "standard_only"]] | Omit = omit,
-        speed: Optional[str] | Omit = omit,
-        stop_sequences: Optional[SequenceNotStr[str]] | Omit = omit,
-        stream: Optional[Literal[False]] | Omit = omit,
+        service_tier: Literal["auto", "standard_only"] | Omit = omit,
+        speed: Optional[Literal["standard", "fast"]] | Omit = omit,
+        stop_sequences: SequenceNotStr[str] | Omit = omit,
+        stream: Literal[False] | Omit = omit,
         system: Union[str, Iterable[message_create_params.SystemSystemTextBlockArray]] | Omit = omit,
-        temperature: Optional[float] | Omit = omit,
+        temperature: float | Omit = omit,
         thinking: message_create_params.Thinking | Omit = omit,
-        tool_choice: Optional[message_create_params.ToolChoice] | Omit = omit,
-        tools: Optional[Iterable[message_create_params.Tool]] | Omit = omit,
-        top_k: Optional[int] | Omit = omit,
-        top_p: Optional[float] | Omit = omit,
+        tool_choice: message_create_params.ToolChoice | Omit = omit,
+        tools: Iterable[message_create_params.Tool] | Omit = omit,
+        top_k: int | Omit = omit,
+        top_p: float | Omit = omit,
         anthropic_version: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -705,8 +711,8 @@ class AsyncMessagesResource(AsyncAPIResource):
 
           output_config: Output configuration.
 
-          output_format: Deprecated structured-output setting. **In v1**: silently dropped; structured
-              output is not supported.
+          output_format: Deprecated structured-output setting. Only `null` (unset) is accepted;
+              structured output is not supported.
 
           service_tier: Service-tier preference. **In v1**: silently dropped
 
@@ -723,13 +729,12 @@ class AsyncMessagesResource(AsyncAPIResource):
               markers). Multiple text blocks are joined with newlines and prepended to the
               conversation as a `role: system` message.
 
-          temperature: Sampling temperature in `[0.0, 2.0]`. Higher values produce more random output,
+          temperature: Sampling temperature in `[0.0, 1.0]`. Higher values produce more random output,
               lower values more deterministic. Adjust only one of `temperature`, `top_p`,
               `top_k`.
 
-          thinking: Controls Anthropic-style extended thinking. **In v1**: only `type:"disabled"` is
-              silently accepted as a no-op; `type:"enabled"` and `type:"adaptive"` return a
-              400 `invalid_request_error` (`unsupported_parameter`).
+          thinking: Controls Anthropic-style extended thinking. `GLM-5.3`, `gpt-oss-120b` and
+              `gpt-oss-20b` always reason, so `type:"disabled"` returns a 400 error for them.
 
           tool_choice: How the model should choose from the provided tools.
 
@@ -766,30 +771,32 @@ class AsyncMessagesResource(AsyncAPIResource):
                 "Meta-Llama-3.3-70B-Instruct",
                 "MiniMax-M3",
                 "MiniMax-M3.1-Flash",
+                "Nemotron-3-Ultra",
+                "Qwen3-235B-A22B-Instruct-2507",
                 "gemma-4-31B-it",
                 "gpt-oss-120b",
             ],
         ],
         stream: Literal[True],
-        cache_control: Optional[message_create_params.CacheControl] | Omit = omit,
-        container: Optional[str] | Omit = omit,
+        cache_control: message_create_params.CacheControl | Omit = omit,
+        container: str | Omit = omit,
         context_management: Optional[object] | Omit = omit,
         diagnostics: Optional[message_create_params.Diagnostics] | Omit = omit,
-        inference_geo: Optional[str] | Omit = omit,
-        mcp_servers: Optional[Iterable[object]] | Omit = omit,
+        inference_geo: str | Omit = omit,
+        mcp_servers: Iterable[object] | Omit = omit,
         metadata: message_create_params.Metadata | Omit = omit,
         output_config: message_create_params.OutputConfig | Omit = omit,
         output_format: Optional[object] | Omit = omit,
-        service_tier: Optional[Literal["auto", "standard_only"]] | Omit = omit,
-        speed: Optional[str] | Omit = omit,
-        stop_sequences: Optional[SequenceNotStr[str]] | Omit = omit,
+        service_tier: Literal["auto", "standard_only"] | Omit = omit,
+        speed: Optional[Literal["standard", "fast"]] | Omit = omit,
+        stop_sequences: SequenceNotStr[str] | Omit = omit,
         system: Union[str, Iterable[message_create_params.SystemSystemTextBlockArray]] | Omit = omit,
-        temperature: Optional[float] | Omit = omit,
+        temperature: float | Omit = omit,
         thinking: message_create_params.Thinking | Omit = omit,
-        tool_choice: Optional[message_create_params.ToolChoice] | Omit = omit,
-        tools: Optional[Iterable[message_create_params.Tool]] | Omit = omit,
-        top_k: Optional[int] | Omit = omit,
-        top_p: Optional[float] | Omit = omit,
+        tool_choice: message_create_params.ToolChoice | Omit = omit,
+        tools: Iterable[message_create_params.Tool] | Omit = omit,
+        top_k: int | Omit = omit,
+        top_p: float | Omit = omit,
         anthropic_version: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -839,8 +846,8 @@ class AsyncMessagesResource(AsyncAPIResource):
 
           output_config: Output configuration.
 
-          output_format: Deprecated structured-output setting. **In v1**: silently dropped; structured
-              output is not supported.
+          output_format: Deprecated structured-output setting. Only `null` (unset) is accepted;
+              structured output is not supported.
 
           service_tier: Service-tier preference. **In v1**: silently dropped
 
@@ -854,13 +861,12 @@ class AsyncMessagesResource(AsyncAPIResource):
               markers). Multiple text blocks are joined with newlines and prepended to the
               conversation as a `role: system` message.
 
-          temperature: Sampling temperature in `[0.0, 2.0]`. Higher values produce more random output,
+          temperature: Sampling temperature in `[0.0, 1.0]`. Higher values produce more random output,
               lower values more deterministic. Adjust only one of `temperature`, `top_p`,
               `top_k`.
 
-          thinking: Controls Anthropic-style extended thinking. **In v1**: only `type:"disabled"` is
-              silently accepted as a no-op; `type:"enabled"` and `type:"adaptive"` return a
-              400 `invalid_request_error` (`unsupported_parameter`).
+          thinking: Controls Anthropic-style extended thinking. `GLM-5.3`, `gpt-oss-120b` and
+              `gpt-oss-20b` always reason, so `type:"disabled"` returns a 400 error for them.
 
           tool_choice: How the model should choose from the provided tools.
 
@@ -897,30 +903,32 @@ class AsyncMessagesResource(AsyncAPIResource):
                 "Meta-Llama-3.3-70B-Instruct",
                 "MiniMax-M3",
                 "MiniMax-M3.1-Flash",
+                "Nemotron-3-Ultra",
+                "Qwen3-235B-A22B-Instruct-2507",
                 "gemma-4-31B-it",
                 "gpt-oss-120b",
             ],
         ],
         stream: bool,
-        cache_control: Optional[message_create_params.CacheControl] | Omit = omit,
-        container: Optional[str] | Omit = omit,
+        cache_control: message_create_params.CacheControl | Omit = omit,
+        container: str | Omit = omit,
         context_management: Optional[object] | Omit = omit,
         diagnostics: Optional[message_create_params.Diagnostics] | Omit = omit,
-        inference_geo: Optional[str] | Omit = omit,
-        mcp_servers: Optional[Iterable[object]] | Omit = omit,
+        inference_geo: str | Omit = omit,
+        mcp_servers: Iterable[object] | Omit = omit,
         metadata: message_create_params.Metadata | Omit = omit,
         output_config: message_create_params.OutputConfig | Omit = omit,
         output_format: Optional[object] | Omit = omit,
-        service_tier: Optional[Literal["auto", "standard_only"]] | Omit = omit,
-        speed: Optional[str] | Omit = omit,
-        stop_sequences: Optional[SequenceNotStr[str]] | Omit = omit,
+        service_tier: Literal["auto", "standard_only"] | Omit = omit,
+        speed: Optional[Literal["standard", "fast"]] | Omit = omit,
+        stop_sequences: SequenceNotStr[str] | Omit = omit,
         system: Union[str, Iterable[message_create_params.SystemSystemTextBlockArray]] | Omit = omit,
-        temperature: Optional[float] | Omit = omit,
+        temperature: float | Omit = omit,
         thinking: message_create_params.Thinking | Omit = omit,
-        tool_choice: Optional[message_create_params.ToolChoice] | Omit = omit,
-        tools: Optional[Iterable[message_create_params.Tool]] | Omit = omit,
-        top_k: Optional[int] | Omit = omit,
-        top_p: Optional[float] | Omit = omit,
+        tool_choice: message_create_params.ToolChoice | Omit = omit,
+        tools: Iterable[message_create_params.Tool] | Omit = omit,
+        top_k: int | Omit = omit,
+        top_p: float | Omit = omit,
         anthropic_version: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -970,8 +978,8 @@ class AsyncMessagesResource(AsyncAPIResource):
 
           output_config: Output configuration.
 
-          output_format: Deprecated structured-output setting. **In v1**: silently dropped; structured
-              output is not supported.
+          output_format: Deprecated structured-output setting. Only `null` (unset) is accepted;
+              structured output is not supported.
 
           service_tier: Service-tier preference. **In v1**: silently dropped
 
@@ -985,13 +993,12 @@ class AsyncMessagesResource(AsyncAPIResource):
               markers). Multiple text blocks are joined with newlines and prepended to the
               conversation as a `role: system` message.
 
-          temperature: Sampling temperature in `[0.0, 2.0]`. Higher values produce more random output,
+          temperature: Sampling temperature in `[0.0, 1.0]`. Higher values produce more random output,
               lower values more deterministic. Adjust only one of `temperature`, `top_p`,
               `top_k`.
 
-          thinking: Controls Anthropic-style extended thinking. **In v1**: only `type:"disabled"` is
-              silently accepted as a no-op; `type:"enabled"` and `type:"adaptive"` return a
-              400 `invalid_request_error` (`unsupported_parameter`).
+          thinking: Controls Anthropic-style extended thinking. `GLM-5.3`, `gpt-oss-120b` and
+              `gpt-oss-20b` always reason, so `type:"disabled"` returns a 400 error for them.
 
           tool_choice: How the model should choose from the provided tools.
 
@@ -1028,30 +1035,32 @@ class AsyncMessagesResource(AsyncAPIResource):
                 "Meta-Llama-3.3-70B-Instruct",
                 "MiniMax-M3",
                 "MiniMax-M3.1-Flash",
+                "Nemotron-3-Ultra",
+                "Qwen3-235B-A22B-Instruct-2507",
                 "gemma-4-31B-it",
                 "gpt-oss-120b",
             ],
         ],
-        cache_control: Optional[message_create_params.CacheControl] | Omit = omit,
-        container: Optional[str] | Omit = omit,
+        cache_control: message_create_params.CacheControl | Omit = omit,
+        container: str | Omit = omit,
         context_management: Optional[object] | Omit = omit,
         diagnostics: Optional[message_create_params.Diagnostics] | Omit = omit,
-        inference_geo: Optional[str] | Omit = omit,
-        mcp_servers: Optional[Iterable[object]] | Omit = omit,
+        inference_geo: str | Omit = omit,
+        mcp_servers: Iterable[object] | Omit = omit,
         metadata: message_create_params.Metadata | Omit = omit,
         output_config: message_create_params.OutputConfig | Omit = omit,
         output_format: Optional[object] | Omit = omit,
-        service_tier: Optional[Literal["auto", "standard_only"]] | Omit = omit,
-        speed: Optional[str] | Omit = omit,
-        stop_sequences: Optional[SequenceNotStr[str]] | Omit = omit,
-        stream: Optional[Literal[False]] | Literal[True] | Omit = omit,
+        service_tier: Literal["auto", "standard_only"] | Omit = omit,
+        speed: Optional[Literal["standard", "fast"]] | Omit = omit,
+        stop_sequences: SequenceNotStr[str] | Omit = omit,
+        stream: Literal[False] | Literal[True] | Omit = omit,
         system: Union[str, Iterable[message_create_params.SystemSystemTextBlockArray]] | Omit = omit,
-        temperature: Optional[float] | Omit = omit,
+        temperature: float | Omit = omit,
         thinking: message_create_params.Thinking | Omit = omit,
-        tool_choice: Optional[message_create_params.ToolChoice] | Omit = omit,
-        tools: Optional[Iterable[message_create_params.Tool]] | Omit = omit,
-        top_k: Optional[int] | Omit = omit,
-        top_p: Optional[float] | Omit = omit,
+        tool_choice: message_create_params.ToolChoice | Omit = omit,
+        tools: Iterable[message_create_params.Tool] | Omit = omit,
+        top_k: int | Omit = omit,
+        top_p: float | Omit = omit,
         anthropic_version: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -1136,9 +1145,8 @@ class AsyncMessagesResource(AsyncAPIResource):
               markers). Multiple text blocks are joined with newlines and prepended to the
               conversation as a `role: system` message.
 
-          thinking: Controls Anthropic-style extended thinking. **In v1**: only `type:"disabled"` is
-              silently accepted as a no-op; `type:"enabled"` and `type:"adaptive"` return a
-              400 `invalid_request_error` (`unsupported_parameter`).
+          thinking: Controls Anthropic-style extended thinking. `GLM-5.3`, `gpt-oss-120b` and
+              `gpt-oss-20b` always reason, so `type:"disabled"` returns a 400 error for them.
 
           tool_choice: How the model should choose from the provided tools.
 

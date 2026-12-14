@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Any, Union, Iterable, Optional, cast
+from typing import Any, List, Union, Iterable, Optional, cast
 from typing_extensions import Literal, overload
 
 import httpx
@@ -60,6 +60,8 @@ class CompletionsResource(SyncAPIResource):
                 "Meta-Llama-3.3-70B-Instruct",
                 "MiniMax-M3",
                 "MiniMax-M3.1-Flash",
+                "Nemotron-3-Ultra",
+                "Qwen3-235B-A22B-Instruct-2507",
                 "gemma-4-31B-it",
                 "gpt-oss-120b",
             ],
@@ -67,8 +69,8 @@ class CompletionsResource(SyncAPIResource):
         audio: Optional[object] | Omit = omit,
         chat_template_kwargs: Optional[completion_create_params.ChatTemplateKwargs] | Omit = omit,
         enable_queue_metrics: Optional[bool] | Omit = omit,
-        frequency_penalty: float | Omit = omit,
-        function_call: Union[str, object, None] | Omit = omit,
+        frequency_penalty: Optional[Literal[0]] | Omit = omit,
+        function_call: Optional[Literal["none", "auto"]] | Omit = omit,
         functions: Optional[Iterable[object]] | Omit = omit,
         ignore_eos: Optional[bool] | Omit = omit,
         logit_bias: Optional[object] | Omit = omit,
@@ -76,26 +78,26 @@ class CompletionsResource(SyncAPIResource):
         max_completion_tokens: Optional[int] | Omit = omit,
         max_tokens: Optional[int] | Omit = omit,
         metadata: Optional[object] | Omit = omit,
-        min_p: Optional[float] | Omit = omit,
-        min_tokens: Optional[int] | Omit = omit,
-        modalities: Optional[SequenceNotStr[str]] | Omit = omit,
+        min_p: Optional[Literal[0]] | Omit = omit,
+        min_tokens: Optional[Literal[0]] | Omit = omit,
+        modalities: Optional[List[Literal["text"]]] | Omit = omit,
         moderation: Union[str, object, None] | Omit = omit,
         n: Optional[int] | Omit = omit,
         parallel_tool_calls: Optional[bool] | Omit = omit,
         prediction: Optional[object] | Omit = omit,
-        presence_penalty: Optional[float] | Omit = omit,
+        presence_penalty: Optional[Literal[0]] | Omit = omit,
         prompt_cache_key: Optional[str] | Omit = omit,
         prompt_cache_options: Optional[object] | Omit = omit,
         prompt_cache_retention: Optional[str] | Omit = omit,
-        reasoning_effort: Optional[Literal["low", "medium", "high"]] | Omit = omit,
+        reasoning_effort: Optional[Literal["minimal", "low", "medium", "high", "xhigh", "max"]] | Omit = omit,
         repetition_penalty: Optional[float] | Omit = omit,
         response_format: Optional[completion_create_params.ResponseFormat] | Omit = omit,
         safety_identifier: Optional[str] | Omit = omit,
         seed: Optional[int] | Omit = omit,
-        service_tier: Optional[str] | Omit = omit,
+        service_tier: Optional[Literal["auto", "default"]] | Omit = omit,
         stop: Union[Optional[str], SequenceNotStr[str], None] | Omit = omit,
         stop_sequences: Union[str, SequenceNotStr[str], None] | Omit = omit,
-        store: Optional[bool] | Omit = omit,
+        store: Optional[Literal[False]] | Omit = omit,
         stream: Optional[Literal[False]] | Omit = omit,
         stream_options: Optional[completion_create_params.StreamOptions] | Omit = omit,
         temperature: Optional[float] | Omit = omit,
@@ -105,7 +107,7 @@ class CompletionsResource(SyncAPIResource):
         top_logprobs: Optional[int] | Omit = omit,
         top_p: Optional[float] | Omit = omit,
         user: Optional[str] | Omit = omit,
-        verbosity: Optional[str] | Omit = omit,
+        verbosity: Optional[Literal["medium"]] | Omit = omit,
         web_search_options: Optional[object] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -124,7 +126,7 @@ class CompletionsResource(SyncAPIResource):
               [models](https://docs.sambanova.ai/docs/en/models/sambacloud-models)
 
           audio: Audio-output parameters. Accepted for OpenAI API compatibility; audio output is
-              not supported.
+              not supported. Only `null` (unset) is accepted.
 
           chat_template_kwargs: A dictionary of additional keyword arguments to pass into the chat template. Use
               this to provide extra context or parameters that the model's chat template can
@@ -133,16 +135,14 @@ class CompletionsResource(SyncAPIResource):
           enable_queue_metrics: If true, the response includes a `queue_metrics` object with queueing metrics
               for the request.
 
-          frequency_penalty: Number between -2.0 and 2.0. Positive values penalize new tokens based on their
-              existing frequency in the text so far, decreasing the model's likelihood to
-              repeat the same line verbatim. Not currently implemented; accepted for API
-              compatibility
+          frequency_penalty: Penalizes new tokens based on their existing frequency in the text so far. Not
+              currently implemented; only `0` (the default) is accepted.
 
-          function_call: Deprecated OpenAI field, replaced by `tool_choice`. Accepted for OpenAI API
-              compatibility; has no effect.
+          function_call: Deprecated OpenAI field, replaced by `tool_choice`. Only `none` and `auto` are
+              accepted; forcing a specific function is not implemented.
 
-          functions: Deprecated OpenAI field, replaced by `tools`. Accepted for OpenAI API
-              compatibility; the deprecated function-calling mechanism is not implemented.
+          functions: Deprecated OpenAI field, replaced by `tools`. Only an empty list is accepted;
+              the deprecated function-calling mechanism is not implemented.
 
           ignore_eos: Whether to ignore the EOS token and continue generating tokens after the EOS
               token is generated.
@@ -169,15 +169,17 @@ class CompletionsResource(SyncAPIResource):
 
           metadata: Request metadata. Accepted for OpenAI API compatibility; has no effect.
 
-          min_p: Minimum-probability sampling floor. Accepted for compatibility; has no effect.
+          min_p: Minimum-probability sampling floor. Not implemented; only `0` (the default) is
+              accepted.
 
-          min_tokens: Minimum number of tokens to generate. Accepted for compatibility; has no effect.
+          min_tokens: Minimum number of tokens to generate. Not implemented; only `0` (the default) is
+              accepted.
 
           modalities: Output modalities. Accepted for OpenAI API compatibility; only text output is
               generated.
 
           moderation: Moderation configuration. Accepted for OpenAI API compatibility; moderation is
-              not implemented.
+              not implemented. Only `null` (unset) is accepted.
 
           n: How many completions to generate for each prompt. **Note:** Because this
               parameter generates many completions, it can quickly consume your token quota.
@@ -188,9 +190,8 @@ class CompletionsResource(SyncAPIResource):
           prediction: Predicted-output configuration. Accepted for OpenAI API compatibility; has no
               effect.
 
-          presence_penalty: Number between -2.0 and 2.0. Positive values penalize new tokens based on
-              whether they appear in the text so far, increasing the model's likelihood to
-              talk about new topics. Not currently implemented; accepted for API compatibility
+          presence_penalty: Penalizes new tokens based on whether they appear in the text so far. Not
+              currently implemented; only `0` (the default) is accepted.
 
           prompt_cache_key: Prompt-cache key. Accepted for OpenAI API compatibility; has no effect.
 
@@ -200,8 +201,8 @@ class CompletionsResource(SyncAPIResource):
 
           reasoning_effort: Value specifying the amount of reasoning the model is allowed to do, increasing
               it will increase the number of output reasoning tokens generated by the model,
-              but will improve quality of the responses. allowed values are 'low', 'medium',
-              'high'
+              but will improve quality of the responses. allowed values are 'minimal', 'low',
+              'medium', 'high', 'xhigh', 'max'
 
           repetition_penalty: Penalizes repeated tokens. A value of 1.0 applies no penalty; values above 1.0
               discourage repetition. Only supported for some models (currently MiniMax and
@@ -277,7 +278,7 @@ class CompletionsResource(SyncAPIResource):
           verbosity: Response-verbosity hint. Accepted for OpenAI API compatibility; has no effect.
 
           web_search_options: Web-search configuration. Accepted for OpenAI API compatibility; built-in web
-              search is not supported.
+              search is not supported. Only `null` (unset) is accepted.
 
           extra_headers: Send extra headers
 
@@ -303,6 +304,8 @@ class CompletionsResource(SyncAPIResource):
                 "Meta-Llama-3.3-70B-Instruct",
                 "MiniMax-M3",
                 "MiniMax-M3.1-Flash",
+                "Nemotron-3-Ultra",
+                "Qwen3-235B-A22B-Instruct-2507",
                 "gemma-4-31B-it",
                 "gpt-oss-120b",
             ],
@@ -311,8 +314,8 @@ class CompletionsResource(SyncAPIResource):
         audio: Optional[object] | Omit = omit,
         chat_template_kwargs: Optional[completion_create_params.ChatTemplateKwargs] | Omit = omit,
         enable_queue_metrics: Optional[bool] | Omit = omit,
-        frequency_penalty: float | Omit = omit,
-        function_call: Union[str, object, None] | Omit = omit,
+        frequency_penalty: Optional[Literal[0]] | Omit = omit,
+        function_call: Optional[Literal["none", "auto"]] | Omit = omit,
         functions: Optional[Iterable[object]] | Omit = omit,
         ignore_eos: Optional[bool] | Omit = omit,
         logit_bias: Optional[object] | Omit = omit,
@@ -320,26 +323,26 @@ class CompletionsResource(SyncAPIResource):
         max_completion_tokens: Optional[int] | Omit = omit,
         max_tokens: Optional[int] | Omit = omit,
         metadata: Optional[object] | Omit = omit,
-        min_p: Optional[float] | Omit = omit,
-        min_tokens: Optional[int] | Omit = omit,
-        modalities: Optional[SequenceNotStr[str]] | Omit = omit,
+        min_p: Optional[Literal[0]] | Omit = omit,
+        min_tokens: Optional[Literal[0]] | Omit = omit,
+        modalities: Optional[List[Literal["text"]]] | Omit = omit,
         moderation: Union[str, object, None] | Omit = omit,
         n: Optional[int] | Omit = omit,
         parallel_tool_calls: Optional[bool] | Omit = omit,
         prediction: Optional[object] | Omit = omit,
-        presence_penalty: Optional[float] | Omit = omit,
+        presence_penalty: Optional[Literal[0]] | Omit = omit,
         prompt_cache_key: Optional[str] | Omit = omit,
         prompt_cache_options: Optional[object] | Omit = omit,
         prompt_cache_retention: Optional[str] | Omit = omit,
-        reasoning_effort: Optional[Literal["low", "medium", "high"]] | Omit = omit,
+        reasoning_effort: Optional[Literal["minimal", "low", "medium", "high", "xhigh", "max"]] | Omit = omit,
         repetition_penalty: Optional[float] | Omit = omit,
         response_format: Optional[completion_create_params.ResponseFormat] | Omit = omit,
         safety_identifier: Optional[str] | Omit = omit,
         seed: Optional[int] | Omit = omit,
-        service_tier: Optional[str] | Omit = omit,
+        service_tier: Optional[Literal["auto", "default"]] | Omit = omit,
         stop: Union[Optional[str], SequenceNotStr[str], None] | Omit = omit,
         stop_sequences: Union[str, SequenceNotStr[str], None] | Omit = omit,
-        store: Optional[bool] | Omit = omit,
+        store: Optional[Literal[False]] | Omit = omit,
         stream_options: Optional[completion_create_params.StreamOptions] | Omit = omit,
         temperature: Optional[float] | Omit = omit,
         tool_choice: Optional[completion_create_params.ToolChoice] | Omit = omit,
@@ -348,7 +351,7 @@ class CompletionsResource(SyncAPIResource):
         top_logprobs: Optional[int] | Omit = omit,
         top_p: Optional[float] | Omit = omit,
         user: Optional[str] | Omit = omit,
-        verbosity: Optional[str] | Omit = omit,
+        verbosity: Optional[Literal["medium"]] | Omit = omit,
         web_search_options: Optional[object] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -372,7 +375,7 @@ class CompletionsResource(SyncAPIResource):
               message.
 
           audio: Audio-output parameters. Accepted for OpenAI API compatibility; audio output is
-              not supported.
+              not supported. Only `null` (unset) is accepted.
 
           chat_template_kwargs: A dictionary of additional keyword arguments to pass into the chat template. Use
               this to provide extra context or parameters that the model's chat template can
@@ -381,16 +384,14 @@ class CompletionsResource(SyncAPIResource):
           enable_queue_metrics: If true, the response includes a `queue_metrics` object with queueing metrics
               for the request.
 
-          frequency_penalty: Number between -2.0 and 2.0. Positive values penalize new tokens based on their
-              existing frequency in the text so far, decreasing the model's likelihood to
-              repeat the same line verbatim. Not currently implemented; accepted for API
-              compatibility
+          frequency_penalty: Penalizes new tokens based on their existing frequency in the text so far. Not
+              currently implemented; only `0` (the default) is accepted.
 
-          function_call: Deprecated OpenAI field, replaced by `tool_choice`. Accepted for OpenAI API
-              compatibility; has no effect.
+          function_call: Deprecated OpenAI field, replaced by `tool_choice`. Only `none` and `auto` are
+              accepted; forcing a specific function is not implemented.
 
-          functions: Deprecated OpenAI field, replaced by `tools`. Accepted for OpenAI API
-              compatibility; the deprecated function-calling mechanism is not implemented.
+          functions: Deprecated OpenAI field, replaced by `tools`. Only an empty list is accepted;
+              the deprecated function-calling mechanism is not implemented.
 
           ignore_eos: Whether to ignore the EOS token and continue generating tokens after the EOS
               token is generated.
@@ -417,15 +418,17 @@ class CompletionsResource(SyncAPIResource):
 
           metadata: Request metadata. Accepted for OpenAI API compatibility; has no effect.
 
-          min_p: Minimum-probability sampling floor. Accepted for compatibility; has no effect.
+          min_p: Minimum-probability sampling floor. Not implemented; only `0` (the default) is
+              accepted.
 
-          min_tokens: Minimum number of tokens to generate. Accepted for compatibility; has no effect.
+          min_tokens: Minimum number of tokens to generate. Not implemented; only `0` (the default) is
+              accepted.
 
           modalities: Output modalities. Accepted for OpenAI API compatibility; only text output is
               generated.
 
           moderation: Moderation configuration. Accepted for OpenAI API compatibility; moderation is
-              not implemented.
+              not implemented. Only `null` (unset) is accepted.
 
           n: How many completions to generate for each prompt. **Note:** Because this
               parameter generates many completions, it can quickly consume your token quota.
@@ -436,9 +439,8 @@ class CompletionsResource(SyncAPIResource):
           prediction: Predicted-output configuration. Accepted for OpenAI API compatibility; has no
               effect.
 
-          presence_penalty: Number between -2.0 and 2.0. Positive values penalize new tokens based on
-              whether they appear in the text so far, increasing the model's likelihood to
-              talk about new topics. Not currently implemented; accepted for API compatibility
+          presence_penalty: Penalizes new tokens based on whether they appear in the text so far. Not
+              currently implemented; only `0` (the default) is accepted.
 
           prompt_cache_key: Prompt-cache key. Accepted for OpenAI API compatibility; has no effect.
 
@@ -448,8 +450,8 @@ class CompletionsResource(SyncAPIResource):
 
           reasoning_effort: Value specifying the amount of reasoning the model is allowed to do, increasing
               it will increase the number of output reasoning tokens generated by the model,
-              but will improve quality of the responses. allowed values are 'low', 'medium',
-              'high'
+              but will improve quality of the responses. allowed values are 'minimal', 'low',
+              'medium', 'high', 'xhigh', 'max'
 
           repetition_penalty: Penalizes repeated tokens. A value of 1.0 applies no penalty; values above 1.0
               discourage repetition. Only supported for some models (currently MiniMax and
@@ -520,7 +522,7 @@ class CompletionsResource(SyncAPIResource):
           verbosity: Response-verbosity hint. Accepted for OpenAI API compatibility; has no effect.
 
           web_search_options: Web-search configuration. Accepted for OpenAI API compatibility; built-in web
-              search is not supported.
+              search is not supported. Only `null` (unset) is accepted.
 
           extra_headers: Send extra headers
 
@@ -546,6 +548,8 @@ class CompletionsResource(SyncAPIResource):
                 "Meta-Llama-3.3-70B-Instruct",
                 "MiniMax-M3",
                 "MiniMax-M3.1-Flash",
+                "Nemotron-3-Ultra",
+                "Qwen3-235B-A22B-Instruct-2507",
                 "gemma-4-31B-it",
                 "gpt-oss-120b",
             ],
@@ -554,8 +558,8 @@ class CompletionsResource(SyncAPIResource):
         audio: Optional[object] | Omit = omit,
         chat_template_kwargs: Optional[completion_create_params.ChatTemplateKwargs] | Omit = omit,
         enable_queue_metrics: Optional[bool] | Omit = omit,
-        frequency_penalty: float | Omit = omit,
-        function_call: Union[str, object, None] | Omit = omit,
+        frequency_penalty: Optional[Literal[0]] | Omit = omit,
+        function_call: Optional[Literal["none", "auto"]] | Omit = omit,
         functions: Optional[Iterable[object]] | Omit = omit,
         ignore_eos: Optional[bool] | Omit = omit,
         logit_bias: Optional[object] | Omit = omit,
@@ -563,26 +567,26 @@ class CompletionsResource(SyncAPIResource):
         max_completion_tokens: Optional[int] | Omit = omit,
         max_tokens: Optional[int] | Omit = omit,
         metadata: Optional[object] | Omit = omit,
-        min_p: Optional[float] | Omit = omit,
-        min_tokens: Optional[int] | Omit = omit,
-        modalities: Optional[SequenceNotStr[str]] | Omit = omit,
+        min_p: Optional[Literal[0]] | Omit = omit,
+        min_tokens: Optional[Literal[0]] | Omit = omit,
+        modalities: Optional[List[Literal["text"]]] | Omit = omit,
         moderation: Union[str, object, None] | Omit = omit,
         n: Optional[int] | Omit = omit,
         parallel_tool_calls: Optional[bool] | Omit = omit,
         prediction: Optional[object] | Omit = omit,
-        presence_penalty: Optional[float] | Omit = omit,
+        presence_penalty: Optional[Literal[0]] | Omit = omit,
         prompt_cache_key: Optional[str] | Omit = omit,
         prompt_cache_options: Optional[object] | Omit = omit,
         prompt_cache_retention: Optional[str] | Omit = omit,
-        reasoning_effort: Optional[Literal["low", "medium", "high"]] | Omit = omit,
+        reasoning_effort: Optional[Literal["minimal", "low", "medium", "high", "xhigh", "max"]] | Omit = omit,
         repetition_penalty: Optional[float] | Omit = omit,
         response_format: Optional[completion_create_params.ResponseFormat] | Omit = omit,
         safety_identifier: Optional[str] | Omit = omit,
         seed: Optional[int] | Omit = omit,
-        service_tier: Optional[str] | Omit = omit,
+        service_tier: Optional[Literal["auto", "default"]] | Omit = omit,
         stop: Union[Optional[str], SequenceNotStr[str], None] | Omit = omit,
         stop_sequences: Union[str, SequenceNotStr[str], None] | Omit = omit,
-        store: Optional[bool] | Omit = omit,
+        store: Optional[Literal[False]] | Omit = omit,
         stream_options: Optional[completion_create_params.StreamOptions] | Omit = omit,
         temperature: Optional[float] | Omit = omit,
         tool_choice: Optional[completion_create_params.ToolChoice] | Omit = omit,
@@ -591,7 +595,7 @@ class CompletionsResource(SyncAPIResource):
         top_logprobs: Optional[int] | Omit = omit,
         top_p: Optional[float] | Omit = omit,
         user: Optional[str] | Omit = omit,
-        verbosity: Optional[str] | Omit = omit,
+        verbosity: Optional[Literal["medium"]] | Omit = omit,
         web_search_options: Optional[object] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -615,7 +619,7 @@ class CompletionsResource(SyncAPIResource):
               message.
 
           audio: Audio-output parameters. Accepted for OpenAI API compatibility; audio output is
-              not supported.
+              not supported. Only `null` (unset) is accepted.
 
           chat_template_kwargs: A dictionary of additional keyword arguments to pass into the chat template. Use
               this to provide extra context or parameters that the model's chat template can
@@ -624,16 +628,14 @@ class CompletionsResource(SyncAPIResource):
           enable_queue_metrics: If true, the response includes a `queue_metrics` object with queueing metrics
               for the request.
 
-          frequency_penalty: Number between -2.0 and 2.0. Positive values penalize new tokens based on their
-              existing frequency in the text so far, decreasing the model's likelihood to
-              repeat the same line verbatim. Not currently implemented; accepted for API
-              compatibility
+          frequency_penalty: Penalizes new tokens based on their existing frequency in the text so far. Not
+              currently implemented; only `0` (the default) is accepted.
 
-          function_call: Deprecated OpenAI field, replaced by `tool_choice`. Accepted for OpenAI API
-              compatibility; has no effect.
+          function_call: Deprecated OpenAI field, replaced by `tool_choice`. Only `none` and `auto` are
+              accepted; forcing a specific function is not implemented.
 
-          functions: Deprecated OpenAI field, replaced by `tools`. Accepted for OpenAI API
-              compatibility; the deprecated function-calling mechanism is not implemented.
+          functions: Deprecated OpenAI field, replaced by `tools`. Only an empty list is accepted;
+              the deprecated function-calling mechanism is not implemented.
 
           ignore_eos: Whether to ignore the EOS token and continue generating tokens after the EOS
               token is generated.
@@ -660,15 +662,17 @@ class CompletionsResource(SyncAPIResource):
 
           metadata: Request metadata. Accepted for OpenAI API compatibility; has no effect.
 
-          min_p: Minimum-probability sampling floor. Accepted for compatibility; has no effect.
+          min_p: Minimum-probability sampling floor. Not implemented; only `0` (the default) is
+              accepted.
 
-          min_tokens: Minimum number of tokens to generate. Accepted for compatibility; has no effect.
+          min_tokens: Minimum number of tokens to generate. Not implemented; only `0` (the default) is
+              accepted.
 
           modalities: Output modalities. Accepted for OpenAI API compatibility; only text output is
               generated.
 
           moderation: Moderation configuration. Accepted for OpenAI API compatibility; moderation is
-              not implemented.
+              not implemented. Only `null` (unset) is accepted.
 
           n: How many completions to generate for each prompt. **Note:** Because this
               parameter generates many completions, it can quickly consume your token quota.
@@ -679,9 +683,8 @@ class CompletionsResource(SyncAPIResource):
           prediction: Predicted-output configuration. Accepted for OpenAI API compatibility; has no
               effect.
 
-          presence_penalty: Number between -2.0 and 2.0. Positive values penalize new tokens based on
-              whether they appear in the text so far, increasing the model's likelihood to
-              talk about new topics. Not currently implemented; accepted for API compatibility
+          presence_penalty: Penalizes new tokens based on whether they appear in the text so far. Not
+              currently implemented; only `0` (the default) is accepted.
 
           prompt_cache_key: Prompt-cache key. Accepted for OpenAI API compatibility; has no effect.
 
@@ -691,8 +694,8 @@ class CompletionsResource(SyncAPIResource):
 
           reasoning_effort: Value specifying the amount of reasoning the model is allowed to do, increasing
               it will increase the number of output reasoning tokens generated by the model,
-              but will improve quality of the responses. allowed values are 'low', 'medium',
-              'high'
+              but will improve quality of the responses. allowed values are 'minimal', 'low',
+              'medium', 'high', 'xhigh', 'max'
 
           repetition_penalty: Penalizes repeated tokens. A value of 1.0 applies no penalty; values above 1.0
               discourage repetition. Only supported for some models (currently MiniMax and
@@ -763,7 +766,7 @@ class CompletionsResource(SyncAPIResource):
           verbosity: Response-verbosity hint. Accepted for OpenAI API compatibility; has no effect.
 
           web_search_options: Web-search configuration. Accepted for OpenAI API compatibility; built-in web
-              search is not supported.
+              search is not supported. Only `null` (unset) is accepted.
 
           extra_headers: Send extra headers
 
@@ -789,6 +792,8 @@ class CompletionsResource(SyncAPIResource):
                 "Meta-Llama-3.3-70B-Instruct",
                 "MiniMax-M3",
                 "MiniMax-M3.1-Flash",
+                "Nemotron-3-Ultra",
+                "Qwen3-235B-A22B-Instruct-2507",
                 "gemma-4-31B-it",
                 "gpt-oss-120b",
             ],
@@ -796,8 +801,8 @@ class CompletionsResource(SyncAPIResource):
         audio: Optional[object] | Omit = omit,
         chat_template_kwargs: Optional[completion_create_params.ChatTemplateKwargs] | Omit = omit,
         enable_queue_metrics: Optional[bool] | Omit = omit,
-        frequency_penalty: float | Omit = omit,
-        function_call: Union[str, object, None] | Omit = omit,
+        frequency_penalty: Optional[Literal[0]] | Omit = omit,
+        function_call: Optional[Literal["none", "auto"]] | Omit = omit,
         functions: Optional[Iterable[object]] | Omit = omit,
         ignore_eos: Optional[bool] | Omit = omit,
         logit_bias: Optional[object] | Omit = omit,
@@ -805,26 +810,26 @@ class CompletionsResource(SyncAPIResource):
         max_completion_tokens: Optional[int] | Omit = omit,
         max_tokens: Optional[int] | Omit = omit,
         metadata: Optional[object] | Omit = omit,
-        min_p: Optional[float] | Omit = omit,
-        min_tokens: Optional[int] | Omit = omit,
-        modalities: Optional[SequenceNotStr[str]] | Omit = omit,
+        min_p: Optional[Literal[0]] | Omit = omit,
+        min_tokens: Optional[Literal[0]] | Omit = omit,
+        modalities: Optional[List[Literal["text"]]] | Omit = omit,
         moderation: Union[str, object, None] | Omit = omit,
         n: Optional[int] | Omit = omit,
         parallel_tool_calls: Optional[bool] | Omit = omit,
         prediction: Optional[object] | Omit = omit,
-        presence_penalty: Optional[float] | Omit = omit,
+        presence_penalty: Optional[Literal[0]] | Omit = omit,
         prompt_cache_key: Optional[str] | Omit = omit,
         prompt_cache_options: Optional[object] | Omit = omit,
         prompt_cache_retention: Optional[str] | Omit = omit,
-        reasoning_effort: Optional[Literal["low", "medium", "high"]] | Omit = omit,
+        reasoning_effort: Optional[Literal["minimal", "low", "medium", "high", "xhigh", "max"]] | Omit = omit,
         repetition_penalty: Optional[float] | Omit = omit,
         response_format: Optional[completion_create_params.ResponseFormat] | Omit = omit,
         safety_identifier: Optional[str] | Omit = omit,
         seed: Optional[int] | Omit = omit,
-        service_tier: Optional[str] | Omit = omit,
+        service_tier: Optional[Literal["auto", "default"]] | Omit = omit,
         stop: Union[Optional[str], SequenceNotStr[str], None] | Omit = omit,
         stop_sequences: Union[str, SequenceNotStr[str], None] | Omit = omit,
-        store: Optional[bool] | Omit = omit,
+        store: Optional[Literal[False]] | Omit = omit,
         stream: Optional[Literal[False]] | Literal[True] | Omit = omit,
         stream_options: Optional[completion_create_params.StreamOptions] | Omit = omit,
         temperature: Optional[float] | Omit = omit,
@@ -834,7 +839,7 @@ class CompletionsResource(SyncAPIResource):
         top_logprobs: Optional[int] | Omit = omit,
         top_p: Optional[float] | Omit = omit,
         user: Optional[str] | Omit = omit,
-        verbosity: Optional[str] | Omit = omit,
+        verbosity: Optional[Literal["medium"]] | Omit = omit,
         web_search_options: Optional[object] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -942,6 +947,8 @@ class AsyncCompletionsResource(AsyncAPIResource):
                 "Meta-Llama-3.3-70B-Instruct",
                 "MiniMax-M3",
                 "MiniMax-M3.1-Flash",
+                "Nemotron-3-Ultra",
+                "Qwen3-235B-A22B-Instruct-2507",
                 "gemma-4-31B-it",
                 "gpt-oss-120b",
             ],
@@ -949,8 +956,8 @@ class AsyncCompletionsResource(AsyncAPIResource):
         audio: Optional[object] | Omit = omit,
         chat_template_kwargs: Optional[completion_create_params.ChatTemplateKwargs] | Omit = omit,
         enable_queue_metrics: Optional[bool] | Omit = omit,
-        frequency_penalty: float | Omit = omit,
-        function_call: Union[str, object, None] | Omit = omit,
+        frequency_penalty: Optional[Literal[0]] | Omit = omit,
+        function_call: Optional[Literal["none", "auto"]] | Omit = omit,
         functions: Optional[Iterable[object]] | Omit = omit,
         ignore_eos: Optional[bool] | Omit = omit,
         logit_bias: Optional[object] | Omit = omit,
@@ -958,26 +965,26 @@ class AsyncCompletionsResource(AsyncAPIResource):
         max_completion_tokens: Optional[int] | Omit = omit,
         max_tokens: Optional[int] | Omit = omit,
         metadata: Optional[object] | Omit = omit,
-        min_p: Optional[float] | Omit = omit,
-        min_tokens: Optional[int] | Omit = omit,
-        modalities: Optional[SequenceNotStr[str]] | Omit = omit,
+        min_p: Optional[Literal[0]] | Omit = omit,
+        min_tokens: Optional[Literal[0]] | Omit = omit,
+        modalities: Optional[List[Literal["text"]]] | Omit = omit,
         moderation: Union[str, object, None] | Omit = omit,
         n: Optional[int] | Omit = omit,
         parallel_tool_calls: Optional[bool] | Omit = omit,
         prediction: Optional[object] | Omit = omit,
-        presence_penalty: Optional[float] | Omit = omit,
+        presence_penalty: Optional[Literal[0]] | Omit = omit,
         prompt_cache_key: Optional[str] | Omit = omit,
         prompt_cache_options: Optional[object] | Omit = omit,
         prompt_cache_retention: Optional[str] | Omit = omit,
-        reasoning_effort: Optional[Literal["low", "medium", "high"]] | Omit = omit,
+        reasoning_effort: Optional[Literal["minimal", "low", "medium", "high", "xhigh", "max"]] | Omit = omit,
         repetition_penalty: Optional[float] | Omit = omit,
         response_format: Optional[completion_create_params.ResponseFormat] | Omit = omit,
         safety_identifier: Optional[str] | Omit = omit,
         seed: Optional[int] | Omit = omit,
-        service_tier: Optional[str] | Omit = omit,
+        service_tier: Optional[Literal["auto", "default"]] | Omit = omit,
         stop: Union[Optional[str], SequenceNotStr[str], None] | Omit = omit,
         stop_sequences: Union[str, SequenceNotStr[str], None] | Omit = omit,
-        store: Optional[bool] | Omit = omit,
+        store: Optional[Literal[False]] | Omit = omit,
         stream: Optional[Literal[False]] | Omit = omit,
         stream_options: Optional[completion_create_params.StreamOptions] | Omit = omit,
         temperature: Optional[float] | Omit = omit,
@@ -987,7 +994,7 @@ class AsyncCompletionsResource(AsyncAPIResource):
         top_logprobs: Optional[int] | Omit = omit,
         top_p: Optional[float] | Omit = omit,
         user: Optional[str] | Omit = omit,
-        verbosity: Optional[str] | Omit = omit,
+        verbosity: Optional[Literal["medium"]] | Omit = omit,
         web_search_options: Optional[object] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -1006,7 +1013,7 @@ class AsyncCompletionsResource(AsyncAPIResource):
               [models](https://docs.sambanova.ai/docs/en/models/sambacloud-models)
 
           audio: Audio-output parameters. Accepted for OpenAI API compatibility; audio output is
-              not supported.
+              not supported. Only `null` (unset) is accepted.
 
           chat_template_kwargs: A dictionary of additional keyword arguments to pass into the chat template. Use
               this to provide extra context or parameters that the model's chat template can
@@ -1015,16 +1022,14 @@ class AsyncCompletionsResource(AsyncAPIResource):
           enable_queue_metrics: If true, the response includes a `queue_metrics` object with queueing metrics
               for the request.
 
-          frequency_penalty: Number between -2.0 and 2.0. Positive values penalize new tokens based on their
-              existing frequency in the text so far, decreasing the model's likelihood to
-              repeat the same line verbatim. Not currently implemented; accepted for API
-              compatibility
+          frequency_penalty: Penalizes new tokens based on their existing frequency in the text so far. Not
+              currently implemented; only `0` (the default) is accepted.
 
-          function_call: Deprecated OpenAI field, replaced by `tool_choice`. Accepted for OpenAI API
-              compatibility; has no effect.
+          function_call: Deprecated OpenAI field, replaced by `tool_choice`. Only `none` and `auto` are
+              accepted; forcing a specific function is not implemented.
 
-          functions: Deprecated OpenAI field, replaced by `tools`. Accepted for OpenAI API
-              compatibility; the deprecated function-calling mechanism is not implemented.
+          functions: Deprecated OpenAI field, replaced by `tools`. Only an empty list is accepted;
+              the deprecated function-calling mechanism is not implemented.
 
           ignore_eos: Whether to ignore the EOS token and continue generating tokens after the EOS
               token is generated.
@@ -1051,15 +1056,17 @@ class AsyncCompletionsResource(AsyncAPIResource):
 
           metadata: Request metadata. Accepted for OpenAI API compatibility; has no effect.
 
-          min_p: Minimum-probability sampling floor. Accepted for compatibility; has no effect.
+          min_p: Minimum-probability sampling floor. Not implemented; only `0` (the default) is
+              accepted.
 
-          min_tokens: Minimum number of tokens to generate. Accepted for compatibility; has no effect.
+          min_tokens: Minimum number of tokens to generate. Not implemented; only `0` (the default) is
+              accepted.
 
           modalities: Output modalities. Accepted for OpenAI API compatibility; only text output is
               generated.
 
           moderation: Moderation configuration. Accepted for OpenAI API compatibility; moderation is
-              not implemented.
+              not implemented. Only `null` (unset) is accepted.
 
           n: How many completions to generate for each prompt. **Note:** Because this
               parameter generates many completions, it can quickly consume your token quota.
@@ -1070,9 +1077,8 @@ class AsyncCompletionsResource(AsyncAPIResource):
           prediction: Predicted-output configuration. Accepted for OpenAI API compatibility; has no
               effect.
 
-          presence_penalty: Number between -2.0 and 2.0. Positive values penalize new tokens based on
-              whether they appear in the text so far, increasing the model's likelihood to
-              talk about new topics. Not currently implemented; accepted for API compatibility
+          presence_penalty: Penalizes new tokens based on whether they appear in the text so far. Not
+              currently implemented; only `0` (the default) is accepted.
 
           prompt_cache_key: Prompt-cache key. Accepted for OpenAI API compatibility; has no effect.
 
@@ -1082,8 +1088,8 @@ class AsyncCompletionsResource(AsyncAPIResource):
 
           reasoning_effort: Value specifying the amount of reasoning the model is allowed to do, increasing
               it will increase the number of output reasoning tokens generated by the model,
-              but will improve quality of the responses. allowed values are 'low', 'medium',
-              'high'
+              but will improve quality of the responses. allowed values are 'minimal', 'low',
+              'medium', 'high', 'xhigh', 'max'
 
           repetition_penalty: Penalizes repeated tokens. A value of 1.0 applies no penalty; values above 1.0
               discourage repetition. Only supported for some models (currently MiniMax and
@@ -1159,7 +1165,7 @@ class AsyncCompletionsResource(AsyncAPIResource):
           verbosity: Response-verbosity hint. Accepted for OpenAI API compatibility; has no effect.
 
           web_search_options: Web-search configuration. Accepted for OpenAI API compatibility; built-in web
-              search is not supported.
+              search is not supported. Only `null` (unset) is accepted.
 
           extra_headers: Send extra headers
 
@@ -1185,6 +1191,8 @@ class AsyncCompletionsResource(AsyncAPIResource):
                 "Meta-Llama-3.3-70B-Instruct",
                 "MiniMax-M3",
                 "MiniMax-M3.1-Flash",
+                "Nemotron-3-Ultra",
+                "Qwen3-235B-A22B-Instruct-2507",
                 "gemma-4-31B-it",
                 "gpt-oss-120b",
             ],
@@ -1193,8 +1201,8 @@ class AsyncCompletionsResource(AsyncAPIResource):
         audio: Optional[object] | Omit = omit,
         chat_template_kwargs: Optional[completion_create_params.ChatTemplateKwargs] | Omit = omit,
         enable_queue_metrics: Optional[bool] | Omit = omit,
-        frequency_penalty: float | Omit = omit,
-        function_call: Union[str, object, None] | Omit = omit,
+        frequency_penalty: Optional[Literal[0]] | Omit = omit,
+        function_call: Optional[Literal["none", "auto"]] | Omit = omit,
         functions: Optional[Iterable[object]] | Omit = omit,
         ignore_eos: Optional[bool] | Omit = omit,
         logit_bias: Optional[object] | Omit = omit,
@@ -1202,26 +1210,26 @@ class AsyncCompletionsResource(AsyncAPIResource):
         max_completion_tokens: Optional[int] | Omit = omit,
         max_tokens: Optional[int] | Omit = omit,
         metadata: Optional[object] | Omit = omit,
-        min_p: Optional[float] | Omit = omit,
-        min_tokens: Optional[int] | Omit = omit,
-        modalities: Optional[SequenceNotStr[str]] | Omit = omit,
+        min_p: Optional[Literal[0]] | Omit = omit,
+        min_tokens: Optional[Literal[0]] | Omit = omit,
+        modalities: Optional[List[Literal["text"]]] | Omit = omit,
         moderation: Union[str, object, None] | Omit = omit,
         n: Optional[int] | Omit = omit,
         parallel_tool_calls: Optional[bool] | Omit = omit,
         prediction: Optional[object] | Omit = omit,
-        presence_penalty: Optional[float] | Omit = omit,
+        presence_penalty: Optional[Literal[0]] | Omit = omit,
         prompt_cache_key: Optional[str] | Omit = omit,
         prompt_cache_options: Optional[object] | Omit = omit,
         prompt_cache_retention: Optional[str] | Omit = omit,
-        reasoning_effort: Optional[Literal["low", "medium", "high"]] | Omit = omit,
+        reasoning_effort: Optional[Literal["minimal", "low", "medium", "high", "xhigh", "max"]] | Omit = omit,
         repetition_penalty: Optional[float] | Omit = omit,
         response_format: Optional[completion_create_params.ResponseFormat] | Omit = omit,
         safety_identifier: Optional[str] | Omit = omit,
         seed: Optional[int] | Omit = omit,
-        service_tier: Optional[str] | Omit = omit,
+        service_tier: Optional[Literal["auto", "default"]] | Omit = omit,
         stop: Union[Optional[str], SequenceNotStr[str], None] | Omit = omit,
         stop_sequences: Union[str, SequenceNotStr[str], None] | Omit = omit,
-        store: Optional[bool] | Omit = omit,
+        store: Optional[Literal[False]] | Omit = omit,
         stream_options: Optional[completion_create_params.StreamOptions] | Omit = omit,
         temperature: Optional[float] | Omit = omit,
         tool_choice: Optional[completion_create_params.ToolChoice] | Omit = omit,
@@ -1230,7 +1238,7 @@ class AsyncCompletionsResource(AsyncAPIResource):
         top_logprobs: Optional[int] | Omit = omit,
         top_p: Optional[float] | Omit = omit,
         user: Optional[str] | Omit = omit,
-        verbosity: Optional[str] | Omit = omit,
+        verbosity: Optional[Literal["medium"]] | Omit = omit,
         web_search_options: Optional[object] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -1254,7 +1262,7 @@ class AsyncCompletionsResource(AsyncAPIResource):
               message.
 
           audio: Audio-output parameters. Accepted for OpenAI API compatibility; audio output is
-              not supported.
+              not supported. Only `null` (unset) is accepted.
 
           chat_template_kwargs: A dictionary of additional keyword arguments to pass into the chat template. Use
               this to provide extra context or parameters that the model's chat template can
@@ -1263,16 +1271,14 @@ class AsyncCompletionsResource(AsyncAPIResource):
           enable_queue_metrics: If true, the response includes a `queue_metrics` object with queueing metrics
               for the request.
 
-          frequency_penalty: Number between -2.0 and 2.0. Positive values penalize new tokens based on their
-              existing frequency in the text so far, decreasing the model's likelihood to
-              repeat the same line verbatim. Not currently implemented; accepted for API
-              compatibility
+          frequency_penalty: Penalizes new tokens based on their existing frequency in the text so far. Not
+              currently implemented; only `0` (the default) is accepted.
 
-          function_call: Deprecated OpenAI field, replaced by `tool_choice`. Accepted for OpenAI API
-              compatibility; has no effect.
+          function_call: Deprecated OpenAI field, replaced by `tool_choice`. Only `none` and `auto` are
+              accepted; forcing a specific function is not implemented.
 
-          functions: Deprecated OpenAI field, replaced by `tools`. Accepted for OpenAI API
-              compatibility; the deprecated function-calling mechanism is not implemented.
+          functions: Deprecated OpenAI field, replaced by `tools`. Only an empty list is accepted;
+              the deprecated function-calling mechanism is not implemented.
 
           ignore_eos: Whether to ignore the EOS token and continue generating tokens after the EOS
               token is generated.
@@ -1299,15 +1305,17 @@ class AsyncCompletionsResource(AsyncAPIResource):
 
           metadata: Request metadata. Accepted for OpenAI API compatibility; has no effect.
 
-          min_p: Minimum-probability sampling floor. Accepted for compatibility; has no effect.
+          min_p: Minimum-probability sampling floor. Not implemented; only `0` (the default) is
+              accepted.
 
-          min_tokens: Minimum number of tokens to generate. Accepted for compatibility; has no effect.
+          min_tokens: Minimum number of tokens to generate. Not implemented; only `0` (the default) is
+              accepted.
 
           modalities: Output modalities. Accepted for OpenAI API compatibility; only text output is
               generated.
 
           moderation: Moderation configuration. Accepted for OpenAI API compatibility; moderation is
-              not implemented.
+              not implemented. Only `null` (unset) is accepted.
 
           n: How many completions to generate for each prompt. **Note:** Because this
               parameter generates many completions, it can quickly consume your token quota.
@@ -1318,9 +1326,8 @@ class AsyncCompletionsResource(AsyncAPIResource):
           prediction: Predicted-output configuration. Accepted for OpenAI API compatibility; has no
               effect.
 
-          presence_penalty: Number between -2.0 and 2.0. Positive values penalize new tokens based on
-              whether they appear in the text so far, increasing the model's likelihood to
-              talk about new topics. Not currently implemented; accepted for API compatibility
+          presence_penalty: Penalizes new tokens based on whether they appear in the text so far. Not
+              currently implemented; only `0` (the default) is accepted.
 
           prompt_cache_key: Prompt-cache key. Accepted for OpenAI API compatibility; has no effect.
 
@@ -1330,8 +1337,8 @@ class AsyncCompletionsResource(AsyncAPIResource):
 
           reasoning_effort: Value specifying the amount of reasoning the model is allowed to do, increasing
               it will increase the number of output reasoning tokens generated by the model,
-              but will improve quality of the responses. allowed values are 'low', 'medium',
-              'high'
+              but will improve quality of the responses. allowed values are 'minimal', 'low',
+              'medium', 'high', 'xhigh', 'max'
 
           repetition_penalty: Penalizes repeated tokens. A value of 1.0 applies no penalty; values above 1.0
               discourage repetition. Only supported for some models (currently MiniMax and
@@ -1402,7 +1409,7 @@ class AsyncCompletionsResource(AsyncAPIResource):
           verbosity: Response-verbosity hint. Accepted for OpenAI API compatibility; has no effect.
 
           web_search_options: Web-search configuration. Accepted for OpenAI API compatibility; built-in web
-              search is not supported.
+              search is not supported. Only `null` (unset) is accepted.
 
           extra_headers: Send extra headers
 
@@ -1428,6 +1435,8 @@ class AsyncCompletionsResource(AsyncAPIResource):
                 "Meta-Llama-3.3-70B-Instruct",
                 "MiniMax-M3",
                 "MiniMax-M3.1-Flash",
+                "Nemotron-3-Ultra",
+                "Qwen3-235B-A22B-Instruct-2507",
                 "gemma-4-31B-it",
                 "gpt-oss-120b",
             ],
@@ -1436,8 +1445,8 @@ class AsyncCompletionsResource(AsyncAPIResource):
         audio: Optional[object] | Omit = omit,
         chat_template_kwargs: Optional[completion_create_params.ChatTemplateKwargs] | Omit = omit,
         enable_queue_metrics: Optional[bool] | Omit = omit,
-        frequency_penalty: float | Omit = omit,
-        function_call: Union[str, object, None] | Omit = omit,
+        frequency_penalty: Optional[Literal[0]] | Omit = omit,
+        function_call: Optional[Literal["none", "auto"]] | Omit = omit,
         functions: Optional[Iterable[object]] | Omit = omit,
         ignore_eos: Optional[bool] | Omit = omit,
         logit_bias: Optional[object] | Omit = omit,
@@ -1445,26 +1454,26 @@ class AsyncCompletionsResource(AsyncAPIResource):
         max_completion_tokens: Optional[int] | Omit = omit,
         max_tokens: Optional[int] | Omit = omit,
         metadata: Optional[object] | Omit = omit,
-        min_p: Optional[float] | Omit = omit,
-        min_tokens: Optional[int] | Omit = omit,
-        modalities: Optional[SequenceNotStr[str]] | Omit = omit,
+        min_p: Optional[Literal[0]] | Omit = omit,
+        min_tokens: Optional[Literal[0]] | Omit = omit,
+        modalities: Optional[List[Literal["text"]]] | Omit = omit,
         moderation: Union[str, object, None] | Omit = omit,
         n: Optional[int] | Omit = omit,
         parallel_tool_calls: Optional[bool] | Omit = omit,
         prediction: Optional[object] | Omit = omit,
-        presence_penalty: Optional[float] | Omit = omit,
+        presence_penalty: Optional[Literal[0]] | Omit = omit,
         prompt_cache_key: Optional[str] | Omit = omit,
         prompt_cache_options: Optional[object] | Omit = omit,
         prompt_cache_retention: Optional[str] | Omit = omit,
-        reasoning_effort: Optional[Literal["low", "medium", "high"]] | Omit = omit,
+        reasoning_effort: Optional[Literal["minimal", "low", "medium", "high", "xhigh", "max"]] | Omit = omit,
         repetition_penalty: Optional[float] | Omit = omit,
         response_format: Optional[completion_create_params.ResponseFormat] | Omit = omit,
         safety_identifier: Optional[str] | Omit = omit,
         seed: Optional[int] | Omit = omit,
-        service_tier: Optional[str] | Omit = omit,
+        service_tier: Optional[Literal["auto", "default"]] | Omit = omit,
         stop: Union[Optional[str], SequenceNotStr[str], None] | Omit = omit,
         stop_sequences: Union[str, SequenceNotStr[str], None] | Omit = omit,
-        store: Optional[bool] | Omit = omit,
+        store: Optional[Literal[False]] | Omit = omit,
         stream_options: Optional[completion_create_params.StreamOptions] | Omit = omit,
         temperature: Optional[float] | Omit = omit,
         tool_choice: Optional[completion_create_params.ToolChoice] | Omit = omit,
@@ -1473,7 +1482,7 @@ class AsyncCompletionsResource(AsyncAPIResource):
         top_logprobs: Optional[int] | Omit = omit,
         top_p: Optional[float] | Omit = omit,
         user: Optional[str] | Omit = omit,
-        verbosity: Optional[str] | Omit = omit,
+        verbosity: Optional[Literal["medium"]] | Omit = omit,
         web_search_options: Optional[object] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -1497,7 +1506,7 @@ class AsyncCompletionsResource(AsyncAPIResource):
               message.
 
           audio: Audio-output parameters. Accepted for OpenAI API compatibility; audio output is
-              not supported.
+              not supported. Only `null` (unset) is accepted.
 
           chat_template_kwargs: A dictionary of additional keyword arguments to pass into the chat template. Use
               this to provide extra context or parameters that the model's chat template can
@@ -1506,16 +1515,14 @@ class AsyncCompletionsResource(AsyncAPIResource):
           enable_queue_metrics: If true, the response includes a `queue_metrics` object with queueing metrics
               for the request.
 
-          frequency_penalty: Number between -2.0 and 2.0. Positive values penalize new tokens based on their
-              existing frequency in the text so far, decreasing the model's likelihood to
-              repeat the same line verbatim. Not currently implemented; accepted for API
-              compatibility
+          frequency_penalty: Penalizes new tokens based on their existing frequency in the text so far. Not
+              currently implemented; only `0` (the default) is accepted.
 
-          function_call: Deprecated OpenAI field, replaced by `tool_choice`. Accepted for OpenAI API
-              compatibility; has no effect.
+          function_call: Deprecated OpenAI field, replaced by `tool_choice`. Only `none` and `auto` are
+              accepted; forcing a specific function is not implemented.
 
-          functions: Deprecated OpenAI field, replaced by `tools`. Accepted for OpenAI API
-              compatibility; the deprecated function-calling mechanism is not implemented.
+          functions: Deprecated OpenAI field, replaced by `tools`. Only an empty list is accepted;
+              the deprecated function-calling mechanism is not implemented.
 
           ignore_eos: Whether to ignore the EOS token and continue generating tokens after the EOS
               token is generated.
@@ -1542,15 +1549,17 @@ class AsyncCompletionsResource(AsyncAPIResource):
 
           metadata: Request metadata. Accepted for OpenAI API compatibility; has no effect.
 
-          min_p: Minimum-probability sampling floor. Accepted for compatibility; has no effect.
+          min_p: Minimum-probability sampling floor. Not implemented; only `0` (the default) is
+              accepted.
 
-          min_tokens: Minimum number of tokens to generate. Accepted for compatibility; has no effect.
+          min_tokens: Minimum number of tokens to generate. Not implemented; only `0` (the default) is
+              accepted.
 
           modalities: Output modalities. Accepted for OpenAI API compatibility; only text output is
               generated.
 
           moderation: Moderation configuration. Accepted for OpenAI API compatibility; moderation is
-              not implemented.
+              not implemented. Only `null` (unset) is accepted.
 
           n: How many completions to generate for each prompt. **Note:** Because this
               parameter generates many completions, it can quickly consume your token quota.
@@ -1561,9 +1570,8 @@ class AsyncCompletionsResource(AsyncAPIResource):
           prediction: Predicted-output configuration. Accepted for OpenAI API compatibility; has no
               effect.
 
-          presence_penalty: Number between -2.0 and 2.0. Positive values penalize new tokens based on
-              whether they appear in the text so far, increasing the model's likelihood to
-              talk about new topics. Not currently implemented; accepted for API compatibility
+          presence_penalty: Penalizes new tokens based on whether they appear in the text so far. Not
+              currently implemented; only `0` (the default) is accepted.
 
           prompt_cache_key: Prompt-cache key. Accepted for OpenAI API compatibility; has no effect.
 
@@ -1573,8 +1581,8 @@ class AsyncCompletionsResource(AsyncAPIResource):
 
           reasoning_effort: Value specifying the amount of reasoning the model is allowed to do, increasing
               it will increase the number of output reasoning tokens generated by the model,
-              but will improve quality of the responses. allowed values are 'low', 'medium',
-              'high'
+              but will improve quality of the responses. allowed values are 'minimal', 'low',
+              'medium', 'high', 'xhigh', 'max'
 
           repetition_penalty: Penalizes repeated tokens. A value of 1.0 applies no penalty; values above 1.0
               discourage repetition. Only supported for some models (currently MiniMax and
@@ -1645,7 +1653,7 @@ class AsyncCompletionsResource(AsyncAPIResource):
           verbosity: Response-verbosity hint. Accepted for OpenAI API compatibility; has no effect.
 
           web_search_options: Web-search configuration. Accepted for OpenAI API compatibility; built-in web
-              search is not supported.
+              search is not supported. Only `null` (unset) is accepted.
 
           extra_headers: Send extra headers
 
@@ -1671,6 +1679,8 @@ class AsyncCompletionsResource(AsyncAPIResource):
                 "Meta-Llama-3.3-70B-Instruct",
                 "MiniMax-M3",
                 "MiniMax-M3.1-Flash",
+                "Nemotron-3-Ultra",
+                "Qwen3-235B-A22B-Instruct-2507",
                 "gemma-4-31B-it",
                 "gpt-oss-120b",
             ],
@@ -1678,8 +1688,8 @@ class AsyncCompletionsResource(AsyncAPIResource):
         audio: Optional[object] | Omit = omit,
         chat_template_kwargs: Optional[completion_create_params.ChatTemplateKwargs] | Omit = omit,
         enable_queue_metrics: Optional[bool] | Omit = omit,
-        frequency_penalty: float | Omit = omit,
-        function_call: Union[str, object, None] | Omit = omit,
+        frequency_penalty: Optional[Literal[0]] | Omit = omit,
+        function_call: Optional[Literal["none", "auto"]] | Omit = omit,
         functions: Optional[Iterable[object]] | Omit = omit,
         ignore_eos: Optional[bool] | Omit = omit,
         logit_bias: Optional[object] | Omit = omit,
@@ -1687,26 +1697,26 @@ class AsyncCompletionsResource(AsyncAPIResource):
         max_completion_tokens: Optional[int] | Omit = omit,
         max_tokens: Optional[int] | Omit = omit,
         metadata: Optional[object] | Omit = omit,
-        min_p: Optional[float] | Omit = omit,
-        min_tokens: Optional[int] | Omit = omit,
-        modalities: Optional[SequenceNotStr[str]] | Omit = omit,
+        min_p: Optional[Literal[0]] | Omit = omit,
+        min_tokens: Optional[Literal[0]] | Omit = omit,
+        modalities: Optional[List[Literal["text"]]] | Omit = omit,
         moderation: Union[str, object, None] | Omit = omit,
         n: Optional[int] | Omit = omit,
         parallel_tool_calls: Optional[bool] | Omit = omit,
         prediction: Optional[object] | Omit = omit,
-        presence_penalty: Optional[float] | Omit = omit,
+        presence_penalty: Optional[Literal[0]] | Omit = omit,
         prompt_cache_key: Optional[str] | Omit = omit,
         prompt_cache_options: Optional[object] | Omit = omit,
         prompt_cache_retention: Optional[str] | Omit = omit,
-        reasoning_effort: Optional[Literal["low", "medium", "high"]] | Omit = omit,
+        reasoning_effort: Optional[Literal["minimal", "low", "medium", "high", "xhigh", "max"]] | Omit = omit,
         repetition_penalty: Optional[float] | Omit = omit,
         response_format: Optional[completion_create_params.ResponseFormat] | Omit = omit,
         safety_identifier: Optional[str] | Omit = omit,
         seed: Optional[int] | Omit = omit,
-        service_tier: Optional[str] | Omit = omit,
+        service_tier: Optional[Literal["auto", "default"]] | Omit = omit,
         stop: Union[Optional[str], SequenceNotStr[str], None] | Omit = omit,
         stop_sequences: Union[str, SequenceNotStr[str], None] | Omit = omit,
-        store: Optional[bool] | Omit = omit,
+        store: Optional[Literal[False]] | Omit = omit,
         stream: Optional[Literal[False]] | Literal[True] | Omit = omit,
         stream_options: Optional[completion_create_params.StreamOptions] | Omit = omit,
         temperature: Optional[float] | Omit = omit,
@@ -1716,7 +1726,7 @@ class AsyncCompletionsResource(AsyncAPIResource):
         top_logprobs: Optional[int] | Omit = omit,
         top_p: Optional[float] | Omit = omit,
         user: Optional[str] | Omit = omit,
-        verbosity: Optional[str] | Omit = omit,
+        verbosity: Optional[Literal["medium"]] | Omit = omit,
         web_search_options: Optional[object] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
